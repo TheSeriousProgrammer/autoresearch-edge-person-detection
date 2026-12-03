@@ -353,8 +353,8 @@ async function init() {
   bindControls();
   applyFilters();
 
-  // Default to exp005-patchfpn-fast-kd (or first model)
-  const hero = allModels.find(m => m.model_name === 'exp005-patchfpn-fast-kd') || allModels[0];
+  // Default to exp003-patchfpn-537k-kd (or first model)
+  const hero = allModels.find(m => m.model_name === 'exp003-patchfpn-537k-kd') || allModels[0];
   await loadSample('samples/portrait.jpg');
   if (hero) await selectModel(hero);
 }
