@@ -307,7 +307,7 @@
   </div>
 </div>
 
-<video id="camVideo" playsinline autoplay muted style="display:none"></video>
+<video id="camVideo" playsinline autoplay muted style="position:fixed;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;"></video>
 <canvas id="offCanvas" width="320" height="320" style="display:none"></canvas>
 
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
@@ -596,8 +596,18 @@ function loadSample(url) {
 }
 
 function drawSourceToOffscreen(src) {
-  // Center-crop / letterbox-free resize matching evaluator prepare_image (stretch to 320x320)
-  offCtx.drawImage(src, 0, 0, 320, 320);
+  if (src === camVideo && camVideo.videoWidth > 0 && camVideo.videoHeight > 0) {
+    const vw = camVideo.videoWidth, vh = camVideo.videoHeight;
+    const side = Math.min(vw, vh);
+    const sx = (vw - side) / 2, sy = (vh - side) / 2;
+    offCtx.save();
+    offCtx.translate(320, 0);
+    offCtx.scale(-1, 1);
+    offCtx.drawImage(camVideo, sx, sy, side, side, 0, 0, 320, 320);
+    offCtx.restore();
+  } else {
+    offCtx.drawImage(src, 0, 0, 320, 320);
+  }
 }
 
 function runInference(sourceEl = null) {
@@ -673,8 +683,15 @@ async function toggleWebcam() {
     return;
   }
   try {
-    camStream = await navigator.mediaDevices.getUserMedia({ video: { width: 320, height: 320 }, audio: false });
+    camStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
+      audio: false
+    });
     camVideo.srcObject = camStream;
+    await new Promise(resolve => {
+      if (camVideo.readyState >= 1) return resolve();
+      camVideo.onloadedmetadata = () => resolve();
+    });
     await camVideo.play();
     document.querySelectorAll('.src-btn').forEach(b => b.classList.remove('active'));
     const btn = document.getElementById('camBtn');
@@ -682,12 +699,16 @@ async function toggleWebcam() {
     btn.textContent = 'Stop Cam';
     const loop = () => {
       if (!camStream) return;
-      if (camVideo.readyState >= 2) runInference(camVideo);
+      if (camVideo.readyState >= 2 && camVideo.videoWidth > 0) {
+        try { runInference(camVideo); } catch (e) { console.error('cam infer:', e); }
+      }
       camLoopId = requestAnimationFrame(loop);
     };
     loop();
   } catch (err) {
-    alert('Webcam access denied or unavailable: ' + err.message);
+    console.error('Webcam error:', err);
+    document.getElementById('runtimeBadge').textContent = 'Cam error: ' + (err.name || err.message);
+    alert('Webcam error: ' + err.name + ' - ' + err.message);
   }
 }
 
