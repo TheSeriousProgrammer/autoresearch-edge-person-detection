@@ -25,6 +25,7 @@ Autonomous ML research harness + full archived experiment results where three fr
     ```
 - **`data/service/`** — The scrubbed `benchmark.sqlite` leaderboard database (all API key hashes redacted) and all **32 completed `.tflite` submissions**.
 - **`benchmark/`, `pi-eval/`, `runtimes/`, `tools/`, `tests/`, `viz/`** — The full FastAPI evaluation server, Raspberry Pi 4 timing worker, OpenShell sandbox policy/launcher, and visualization tools.
+- **`docs/`** — Static **GitHub Pages interactive demo** (`docs/index.html` + `docs/leaderboard.json` + all 32 `.tflite` models + sample photos) with metric filter sliders and 100% client-side TFLite WASM inference (webcam or photo upload). Enable GitHub Pages from `main` -> `/docs` to publish live!
 - **`docs/images/`** — Task formulation, architecture, OpenShell isolation, Pareto frontier, size comparison, and real COCO `val2017` mask proof visuals.
 
 ---

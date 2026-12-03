@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AutoResearch Edge Person Detection — Interactive Model Playground</title>
+<style>
+  :root {
+    --bg: #070B12;
+    --bg2: #0F1724;
+    --card: #131C2B;
+    --border: #243247;
+    --text: #F8FAFC;
+    --muted: #94A3B8;
+    --em: #10E5A0;
+    --cy: #38BDF8;
+    --vi: #A78BFA;
+    --am: #F59E0B;
+    --ro: #FB7185;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(ellipse 1100px 550px at 20% 0%, rgba(16,229,160,0.07), transparent 65%),
+                radial-gradient(ellipse 900px 500px at 85% 15%, rgba(56,189,248,0.07), transparent 65%),
+                var(--bg);
+    color: var(--text);
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    line-height: 1.45;
+    min-height: 100vh;
+  }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .wrap { max-width: 1380px; margin: 0 auto; padding: 28px 20px 60px; }
+
+  header {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+    gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--border);
+  }
+  .eyebrow { color: var(--em); font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+  h1 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; letter-spacing: -0.02em; margin-top: 4px; }
+  .sub { color: var(--muted); font-size: 14px; margin-top: 4px; max-width: 720px; }
+  .hdr-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+    background: rgba(148,163,184,0.12); color: #CBD5E1; border: 1px solid var(--border);
+  }
+  .pill.em { background: rgba(16,229,160,0.12); color: var(--em); border-color: rgba(16,229,160,0.35); }
+
+  /* Filter bar */
+  .filters {
+    margin-top: 20px; background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 18px 20px;
+  }
+  .filter-top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    margin-bottom: 14px;
+  }
+  .presets, .agent-pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn-chip {
+    background: var(--bg2); color: #CBD5E1; border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    cursor: pointer; transition: 0.15s;
+  }
+  .btn-chip:hover { border-color: var(--cy); color: #fff; }
+  .btn-chip.active { background: rgba(56,189,248,0.16); border-color: var(--cy); color: var(--cy); }
+  .btn-chip.em.active { background: rgba(16,229,160,0.16); border-color: var(--em); color: var(--em); }
+  .btn-chip.vi.active { background: rgba(167,139,250,0.16); border-color: var(--vi); color: var(--vi); }
+  .btn-chip.am.active { background: rgba(245,158,11,0.16); border-color: var(--am); color: var(--am); }
+
+  .sliders {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .slider-box {
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 11px 14px;
+  }
+  .slider-head {
+    display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 6px;
+  }
+  .slider-head span:last-child { color: var(--em); }
+  input[type=range] {
+    width: 100%; accent-color: var(--em); cursor: pointer;
+  }
+
+  /* Main 2-column layout */
+  .main-grid {
+    display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(350px, 0.95fr);
+    gap: 20px; margin-top: 20px; align-items: start;
+  }
+  @media (max-width: 980px) {
+    .main-grid { grid-template-columns: 1fr; }
+  }
+
+  .panel {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+  }
+  .panel-title {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 15px; font-weight: 800; margin-bottom: 12px;
+  }
+  .panel-title small { color: var(--muted); font-weight: 500; font-size: 12px; }
+
+  /* Scatter chart */
+  .chart-wrap { position: relative; width: 100%; }
+  svg#paretoSvg { width: 100%; height: auto; display: block; border-radius: 10px; background: var(--bg2); }
+  .tooltip {
+    position: absolute; pointer-events: none; display: none;
+    background: rgba(7,11,18,0.96); border: 1px solid var(--cy); border-radius: 10px;
+    padding: 8px 11px; font-size: 12px; z-index: 20; min-width: 190px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.55);
+  }
+
+  /* Table */
+  .table-wrap { margin-top: 16px; max-height: 410px; overflow-y: auto; border: 1px solid var(--border); border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    position: sticky; top: 0; background: #0E1624; color: var(--muted);
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 10px 10px; text-align: left; border-bottom: 1px solid var(--border);
+    cursor: pointer; user-select: none;
+  }
+  th:hover { color: #fff; }
+  td { padding: 9px 10px; border-bottom: 1px solid rgba(36,50,71,0.55); }
+  tr.model-row { cursor: pointer; transition: background 0.12s; }
+  tr.model-row:hover { background: rgba(56,189,248,0.08); }
+  tr.model-row.selected { background: rgba(16,229,160,0.13); }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+  .tag-p {
+    font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 5px;
+    background: rgba(16,229,160,0.16); color: var(--em); margin-left: 5px;
+  }
+  .dl-link { color: var(--cy); text-decoration: none; font-size: 12px; font-weight: 700; }
+  .dl-link:hover { text-decoration: underline; }
+
+  /* Playground */
+  .playground { position: sticky; top: 18px; }
+  .selected-meta {
+    background: var(--bg2); border: 1px solid rgba(16,229,160,0.4); border-radius: 12px;
+    padding: 12px 14px; margin-bottom: 14px;
+  }
+  .sel-name { font-size: 14px; font-weight: 800; word-break: break-all; }
+  .sel-stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px;
+  }
+  .stat { background: var(--card); border-radius: 8px; padding: 7px 8px; text-align: center; }
+  .stat .k { font-size: 10px; color: var(--muted); text-transform: uppercase; }
+  .stat .v { font-size: 14px; font-weight: 800; margin-top: 2px; }
+
+  .src-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .src-btn {
+    flex: 1; min-width: 72px; background: var(--bg2); color: #CBD5E1;
+    border: 1px solid var(--border); border-radius: 9px; padding: 7px 8px;
+    font-size: 12px; font-weight: 700; cursor: pointer; text-align: center;
+  }
+  .src-btn.active { background: rgba(16,229,160,0.16); border-color: var(--em); color: var(--em); }
+  .src-btn.cam-on { background: rgba(251,113,133,0.18); border-color: var(--ro); color: var(--ro); }
+
+  .stage {
+    position: relative; width: 100%; aspect-ratio: 1 / 1; max-width: 384px; margin: 0 auto;
+    border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #05080F;
+  }
+  canvas#viewCanvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+  .status-bar {
+    margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 8px; font-size: 12px; color: var(--muted); background: var(--bg2);
+    border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px;
+  }
+  .status-bar b { color: var(--text); }
+  .toggles {
+    margin-top: 10px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+    font-size: 12px; color: #CBD5E1;
+  }
+  .toggles label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  .btn-dl {
+    margin-left: auto; background: rgba(56,189,248,0.16); color: var(--cy);
+    border: 1px solid rgba(56,189,248,0.45); border-radius: 8px; padding: 6px 11px;
+    font-size: 12px; font-weight: 700; text-decoration: none;
+  }
+  .btn-dl:hover { background: rgba(56,189,248,0.26); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow mono">AutoResearch Edge Vision Benchmark</div>
+      <h1>Interactive Model Explorer &amp; Live TFLite Playground</h1>
+      <div class="sub">
+        Filter all 32 agent-discovered person segmentation models by IoU, Precision, Raspberry Pi 4 FPS, and Size, then run any real <code>.tflite</code> graph live in your browser (100% local WASM, zero server).
+      </div>
+    </div>
+    <div class="hdr-badges mono">
+      <span class="pill em">320x320 uint8 &rarr; 32x32 0/1</span>
+      <span class="pill" id="matchCountPill">Loading...</span>
+    </div>
+  </header>
+
+  <section class="filters">
+    <div class="filter-top">
+      <div class="presets">
+        <span style="font-size:12px;color:var(--muted);font-weight:700;">Presets:</span>
+        <button class="btn-chip active" data-preset="all">All (32)</button>
+        <button class="btn-chip" data-preset="pareto">Pareto Frontier</button>
+        <button class="btn-chip" data-preset="fast">Ultra Fast (&ge;120 FPS)</button>
+        <button class="btn-chip" data-preset="tiny">Ultra Tiny (&le;450 KB)</button>
+        <button class="btn-chip" data-preset="accurate">High IoU (&ge;0.75)</button>
+      </div>
+      <div class="agent-pills">
+        <button class="btn-chip active" data-agent="all">All Agents</button>
+        <button class="btn-chip em" data-agent="Gemini 4 Neon">Gemini 4 Neon</button>
+        <button class="btn-chip vi" data-agent="Claude Opus 5.5">Claude Opus 5.5</button>
+        <button class="btn-chip am" data-agent="Codex Astra 62">Codex Astra 62</button>
+      </div>
+    </div>
+    <div class="sliders">
+      <div class="slider-box">
+        <div class="slider-head"><span>Min IoU</span><span class="mono" id="valIou">0.50</span></div>
+        <input id="slIou" type="range" min="0.50" max="0.80" step="0.01" value="0.50" />
+      </div>
+      <div class="slider-box">
+        <div class="slider-head"><span>Min Precision</span><span class="mono" id="valPrec">0.50</span></div>
+        <input id="slPrec" type="range" min="0.50" max="0.93" step="0.01" value="0.50" />
+      </div>
+      <div class="slider-box">
+        <div class="slider-head"><span>Min Pi 4 FPS</span><span class="mono" id="valFps">0 FPS</span></div>
+        <input id="slFps" type="range" min="0" max="236" step="5" value="0" />
+      </div>
+      <div class="slider-box">
+        <div class="slider-head"><span>Max Model Size</span><span class="mono" id="valKb">1000 KB</span></div>
+        <input id="slKb" type="range" min="125" max="1000" step="10" value="1000" />
+      </div>
+    </div>
+  </section>
+
+  <div class="main-grid">
+    <!-- Left: Chart + Table -->
+    <div class="panel">
+      <div class="panel-title">
+        <span>Pareto Frontier (Pi 4 FPS vs. COCO val2017 IoU)</span>
+        <small>Bubble size = KB &middot; Click any point or row to run live</small>
+      </div>
+      <div class="chart-wrap">
+        <svg id="paretoSvg" viewBox="0 0 740 330"></svg>
+        <div class="tooltip mono" id="tooltip"></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-sort="model_name">Model</th>
+              <th data-sort="iou">IoU &#9662;</th>
+              <th data-sort="precision">Prec</th>
+              <th data-sort="fps">Pi 4 FPS</th>
+              <th data-sort="kb">Size</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="modelTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Right: Live Playground -->
+    <div class="panel playground">
+      <div class="panel-title">
+        <span>Live In-Browser TFLite Trial</span>
+        <small id="runtimeBadge" class="mono">Initializing WASM...</small>
+      </div>
+
+      <div class="selected-meta">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div class="sel-name mono" id="selName">Select a model...</div>
+          <span class="pill" id="selAgent" style="font-size:11px;padding:3px 8px;">-</span>
+        </div>
+        <div class="sel-stats mono">
+          <div class="stat"><div class="k">IoU</div><div class="v" id="stIou">-</div></div>
+          <div class="stat"><div class="k">Prec</div><div class="v" id="stPrec">-</div></div>
+          <div class="stat"><div class="k">Pi 4 FPS</div><div class="v" id="stFps" style="color:var(--em)">-</div></div>
+          <div class="stat"><div class="k">Size</div><div class="v" id="stKb" style="color:var(--cy)">-</div></div>
+        </div>
+      </div>
+
+      <div class="src-tabs">
+        <button class="src-btn active" data-sample="samples/portrait.jpg">Portrait</button>
+        <button class="src-btn" data-sample="samples/crowd.jpg">Crowd</button>
+        <button class="src-btn" data-sample="samples/empty.jpg">Empty</button>
+        <button class="src-btn" id="uploadBtn">Upload</button>
+        <button class="src-btn" id="camBtn">Webcam</button>
+        <input type="file" id="fileInput" accept="image/*" style="display:none" />
+      </div>
+
+      <div class="stage">
+        <canvas id="viewCanvas" width="320" height="320"></canvas>
+      </div>
+
+      <div class="status-bar mono">
+        <span>Browser: <b id="inferMs">-</b></span>
+        <span>Person cells: <b id="activeCells">-</b> / 1024</span>
+      </div>
+
+      <div class="toggles">
+        <label><input type="checkbox" id="chkGrid" checked /> 32x32 Grid</label>
+        <label><input type="checkbox" id="chkBinary" /> Binary 0/1 Only</label>
+        <a id="dlBtn" class="btn-dl mono" href="#" download>Download .tflite</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<video id="camVideo" playsinline autoplay muted style="display:none"></video>
+<canvas id="offCanvas" width="320" height="320" style="display:none"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-tflite@0.0.1-alpha.10/dist/tf-tflite.min.js"></script>
+<script>
+const AGENT_COLOR = {
+  'Gemini 4 Neon': '#10E5A0',
+  'Claude Opus 5.5': '#A78BFA',
+  'Codex Astra 62': '#F59E0B',
+};
+
+let allModels = [];
+let filteredModels = [];
+let selectedModel = null;
+let loadedTflite = null;
+let loadedModelId = null;
+let modelCache = new Map();
+let activeAgent = 'all';
+let paretoOnly = false;
+let sortKey = 'iou';
+let sortDir = -1;
+
+let currentImage = null;
+let camStream = null;
+let camLoopId = null;
+let wasmReady = false;
+
+const viewCanvas = document.getElementById('viewCanvas');
+const viewCtx = viewCanvas.getContext('2d');
+const offCanvas = document.getElementById('offCanvas');
+const offCtx = offCanvas.getContext('2d', { willReadFrequently: true });
+const camVideo = document.getElementById('camVideo');
+
+async function init() {
+  tflite.setWasmPath('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-tflite@0.0.1-alpha.10/wasm/');
+  wasmReady = true;
+  document.getElementById('runtimeBadge').textContent = 'WASM Ready (100% Local)';
+
+  const resp = await fetch('leaderboard.json');
+  const data = await resp.json();
+  allModels = data.models;
+
+  bindControls();
+  applyFilters();
+
+  // Default to the famous 122.5 KB / 236 FPS nano model (or first model)
+  const hero = allModels.find(m => m.model_name.includes('exp005b')) || allModels[0];
+  await loadSample('samples/portrait.jpg');
+  if (hero) await selectModel(hero);
+}
+
+function bindControls() {
+  for (const id of ['slIou', 'slPrec', 'slFps', 'slKb']) {
+    document.getElementById(id).addEventListener('input', () => {
+      paretoOnly = false;
+      document.querySelectorAll('[data-preset]').forEach(b => b.classList.remove('active'));
+      applyFilters();
+    });
+  }
+
+  document.querySelectorAll('[data-preset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-preset]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const p = btn.dataset.preset;
+      paretoOnly = (p === 'pareto');
+      document.getElementById('slIou').value = p === 'accurate' ? 0.75 : 0.50;
+      document.getElementById('slPrec').value = 0.50;
+      document.getElementById('slFps').value = p === 'fast' ? 120 : 0;
+      document.getElementById('slKb').value = p === 'tiny' ? 450 : 1000;
+      applyFilters();
+    });
+  });
+
+  document.querySelectorAll('[data-agent]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-agent]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeAgent = btn.dataset.agent;
+      applyFilters();
+    });
+  });
+
+  document.querySelectorAll('th[data-sort]').forEach(th => {
+    th.addEventListener('click', () => {
+      const k = th.dataset.sort;
+      if (sortKey === k) sortDir *= -1;
+      else { sortKey = k; sortDir = (k === 'kb' || k === 'model_name') ? 1 : -1; }
+      renderTable();
+    });
+  });
+
+  document.querySelectorAll('[data-sample]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      stopWebcam();
+      document.querySelectorAll('.src-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      await loadSample(btn.dataset.sample);
+      runInference();
+    });
+  });
+
+  document.getElementById('uploadBtn').addEventListener('click', () => {
+    document.getElementById('fileInput').click();
+  });
+
+  document.getElementById('fileInput').addEventListener('change', (ev) => {
+    const file = ev.target.files[0];
+    if (!file) return;
+    stopWebcam();
+    document.querySelectorAll('.src-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('uploadBtn').classList.add('active');
+    const url = URL.createObjectURL(file);
+    loadSample(url).then(() => runInference());
+  });
+
+  document.getElementById('camBtn').addEventListener('click', toggleWebcam);
+  document.getElementById('chkGrid').addEventListener('change', () => { if (!camStream) runInference(); });
+  document.getElementById('chkBinary').addEventListener('change', () => { if (!camStream) runInference(); });
+}
+
+function applyFilters() {
+  const minIou = parseFloat(document.getElementById('slIou').value);
+  const minPrec = parseFloat(document.getElementById('slPrec').value);
+  const minFps = parseFloat(document.getElementById('slFps').value);
+  const maxKb = parseFloat(document.getElementById('slKb').value);
+
+  document.getElementById('valIou').textContent = minIou.toFixed(2);
+  document.getElementById('valPrec').textContent = minPrec.toFixed(2);
+  document.getElementById('valFps').textContent = `${minFps} FPS`;
+  document.getElementById('valKb').textContent = `${maxKb} KB`;
+
+  filteredModels = allModels.filter(m => {
+    if (paretoOnly && !m.pareto) return false;
+    if (activeAgent !== 'all' && m.agent !== activeAgent) return false;
+    if (m.iou < minIou) return false;
+    if (m.precision < minPrec) return false;
+    if (m.fps < minFps) return false;
+    if (m.kb > maxKb) return false;
+    return true;
+  });
+
+  document.getElementById('matchCountPill').textContent = `${filteredModels.length} / ${allModels.length} models`;
+  renderChart();
+  renderTable();
+}
+
+function renderChart() {
+  const svg = document.getElementById('paretoSvg');
+  const W = 740, H = 330, pad = { l: 54, r: 24, t: 22, b: 42 };
+  const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
+  const xMin = 0, xMax = 250, yMin = 0.48, yMax = 0.83;
+  const sx = fps => pad.l + ((fps - xMin) / (xMax - xMin)) * iw;
+  const sy = iou => pad.t + ih - ((iou - yMin) / (yMax - yMin)) * ih;
+
+  const filteredIds = new Set(filteredModels.map(m => m.submission_id));
+  let html = '';
+
+  // Grid lines
+  for (let y = 0.50; y <= 0.801; y += 0.05) {
+    const py = sy(y);
+    html += `<line x1="${pad.l}" y1="${py}" x2="${W-pad.r}" y2="${py}" stroke="#1E293B" stroke-width="1"/>`;
+    html += `<text x="${pad.l-8}" y="${py+4}" fill="#64748B" font-size="11" text-anchor="end" font-family="monospace">${y.toFixed(2)}</text>`;
+  }
+  for (let x = 0; x <= 250; x += 50) {
+    const px = sx(x);
+    html += `<line x1="${px}" y1="${pad.t}" x2="${px}" y2="${H-pad.b}" stroke="#1E293B" stroke-width="1"/>`;
+    html += `<text x="${px}" y="${H-pad.b+18}" fill="#64748B" font-size="11" text-anchor="middle" font-family="monospace">${x}</text>`;
+  }
+  // 0.70 IoU gate line
+  const gateY = sy(0.70);
+  html += `<line x1="${pad.l}" y1="${gateY}" x2="${W-pad.r}" y2="${gateY}" stroke="#10E5A0" stroke-width="1.2" stroke-dasharray="5,5" opacity="0.5"/>`;
+  html += `<text x="${W-pad.r-4}" y="${gateY-5}" fill="#10E5A0" font-size="10" text-anchor="end" font-family="monospace" opacity="0.8">0.70 IoU gate</text>`;
+
+  // Axis labels
+  html += `<text x="${pad.l + iw/2}" y="${H-6}" fill="#94A3B8" font-size="12" text-anchor="middle" font-weight="700">Raspberry Pi 4 Speed (FPS)</text>`;
+  html += `<text x="16" y="${pad.t + ih/2}" fill="#94A3B8" font-size="12" text-anchor="middle" font-weight="700" transform="rotate(-90 16 ${pad.t + ih/2})">COCO val2017 IoU</text>`;
+
+  // Points
+  for (const m of allModels) {
+    const active = filteredIds.has(m.submission_id);
+    const isSel = selectedModel && selectedModel.submission_id === m.submission_id;
+    const col = AGENT_COLOR[m.agent] || '#94A3B8';
+    const r = Math.max(5.5, Math.min(13, 4 + Math.sqrt(m.kb) * 0.27));
+    const cx = sx(m.fps), cy = sy(m.iou);
+    html += `<circle class="pt" data-id="${m.submission_id}" cx="${cx}" cy="${cy}" r="${isSel ? r + 2.5 : r}"
+      fill="${col}" fill-opacity="${active ? (isSel ? 0.95 : 0.72) : 0.12}"
+      stroke="${isSel ? '#FFFFFF' : col}" stroke-width="${isSel ? 2.5 : (m.pareto && active ? 1.8 : 1)}"
+      style="cursor:pointer" />`;
+  }
+  svg.innerHTML = html;
+
+  const tip = document.getElementById('tooltip');
+  svg.querySelectorAll('.pt').forEach(el => {
+    const m = allModels.find(x => x.submission_id === el.dataset.id);
+    el.addEventListener('mouseenter', (ev) => {
+      tip.style.display = 'block';
+      tip.innerHTML = `<div style="font-weight:800;color:${AGENT_COLOR[m.agent]}">${m.agent}</div>
+        <div style="color:#fff;margin:2px 0 4px">${m.model_name}</div>
+        <div>IoU: <b>${m.iou.toFixed(4)}</b> &middot; Prec: <b>${m.precision.toFixed(4)}</b></div>
+        <div>Pi 4: <b>${m.fps.toFixed(1)} FPS</b> &middot; Size: <b>${m.kb} KB</b></div>`;
+      const rect = svg.getBoundingClientRect();
+      tip.style.left = Math.min(rect.width - 210, Math.max(8, ev.clientX - rect.left + 12)) + 'px';
+      tip.style.top = Math.max(8, ev.clientY - rect.top - 12) + 'px';
+    });
+    el.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+    el.addEventListener('click', () => selectModel(m));
+  });
+}
+
+function renderTable() {
+  const sorted = [...filteredModels].sort((a, b) => {
+    const va = a[sortKey], vb = b[sortKey];
+    if (typeof va === 'string') return va.localeCompare(vb) * sortDir;
+    return (va - vb) * sortDir;
+  });
+  const tbody = document.getElementById('modelTbody');
+  if (!sorted.length) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px;">No models match these filter sliders.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = sorted.map(m => {
+    const sel = selectedModel && selectedModel.submission_id === m.submission_id;
+    const col = AGENT_COLOR[m.agent] || '#94A3B8';
+    return `<tr class="model-row ${sel ? 'selected' : ''}" data-id="${m.submission_id}">
+      <td><span class="dot" style="background:${col}"></span><span class="mono" style="font-size:12px">${m.model_name}</span>${m.pareto ? '<span class="tag-p">PARETO</span>' : ''}</td>
+      <td class="mono"><b>${m.iou.toFixed(4)}</b></td>
+      <td class="mono">${m.precision.toFixed(4)}</td>
+      <td class="mono" style="color:var(--em)"><b>${m.fps.toFixed(1)}</b></td>
+      <td class="mono" style="color:var(--cy)">${m.kb} KB</td>
+      <td><a class="dl-link mono" href="${m.model_url}" download="${m.model_name}.tflite" onclick="event.stopPropagation()">.tflite</a></td>
+    </tr>`;
+  }).join('');
+
+  tbody.querySelectorAll('tr.model-row').forEach(tr => {
+    tr.addEventListener('click', () => {
+      const m = allModels.find(x => x.submission_id === tr.dataset.id);
+      if (m) selectModel(m);
+    });
+  });
+}
+
+async function selectModel(m) {
+  selectedModel = m;
+  document.getElementById('selName').textContent = m.model_name;
+  const ag = document.getElementById('selAgent');
+  ag.textContent = m.agent;
+  ag.style.color = AGENT_COLOR[m.agent];
+  ag.style.borderColor = AGENT_COLOR[m.agent];
+  document.getElementById('stIou').textContent = m.iou.toFixed(4);
+  document.getElementById('stPrec').textContent = m.precision.toFixed(4);
+  document.getElementById('stFps').textContent = `${m.fps.toFixed(1)}`;
+  document.getElementById('stKb').textContent = `${m.kb} KB`;
+  const dl = document.getElementById('dlBtn');
+  dl.href = m.model_url;
+  dl.download = `${m.model_name}.tflite`;
+
+  renderChart();
+  renderTable();
+
+  document.getElementById('runtimeBadge').textContent = `Loading ${m.kb} KB...`;
+  try {
+    if (modelCache.has(m.submission_id)) {
+      loadedTflite = modelCache.get(m.submission_id);
+    } else {
+      loadedTflite = await tflite.loadTFLiteModel(m.model_url);
+      modelCache.set(m.submission_id, loadedTflite);
+    }
+    loadedModelId = m.submission_id;
+    document.getElementById('runtimeBadge').textContent = 'WASM Ready (100% Local)';
+    if (!camStream) runInference();
+  } catch (err) {
+    console.error(err);
+    document.getElementById('runtimeBadge').textContent = 'Load error: ' + err.message;
+  }
+}
+
+function loadSample(url) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => { currentImage = img; resolve(); };
+    img.onerror = reject;
+    img.src = url;
+  });
+}
+
+function drawSourceToOffscreen(src) {
+  // Center-crop / letterbox-free resize matching evaluator prepare_image (stretch to 320x320)
+  offCtx.drawImage(src, 0, 0, 320, 320);
+}
+
+function runInference(sourceEl = null) {
+  const src = sourceEl || currentImage;
+  if (!src || !loadedTflite) return;
+
+  drawSourceToOffscreen(src);
+  const imgData = offCtx.getImageData(0, 0, 320, 320).data;
+  const rgb = new Uint8Array(320 * 320 * 3);
+  for (let i = 0, j = 0; i < imgData.length; i += 4) {
+    rgb[j++] = imgData[i];
+    rgb[j++] = imgData[i + 1];
+    rgb[j++] = imgData[i + 2];
+  }
+
+  const t0 = performance.now();
+  let maskData;
+  tf.tidy(() => {
+    const input = tf.tensor(rgb, [1, 320, 320, 3], 'int32');
+    const out = loadedTflite.predict(input);
+    maskData = Array.from(out.dataSync());
+  });
+  const dt = performance.now() - t0;
+
+  renderMask(maskData, dt);
+}
+
+function renderMask(maskData, dtMs) {
+  const showGrid = document.getElementById('chkGrid').checked;
+  const binaryOnly = document.getElementById('chkBinary').checked;
+
+  if (binaryOnly) {
+    viewCtx.fillStyle = '#05080F';
+    viewCtx.fillRect(0, 0, 320, 320);
+  } else {
+    viewCtx.drawImage(offCanvas, 0, 0, 320, 320);
+  }
+
+  let active = 0;
+  for (let r = 0; r < 32; r++) {
+    for (let c = 0; c < 32; c++) {
+      const v = maskData[r * 32 + c] > 0 ? 1 : 0;
+      const x = c * 10, y = r * 10;
+      if (v) {
+        active++;
+        viewCtx.fillStyle = binaryOnly ? 'rgba(16, 229, 160, 0.28)' : 'rgba(16, 229, 160, 0.48)';
+        viewCtx.fillRect(x, y, 10, 10);
+      }
+      if (showGrid) {
+        viewCtx.strokeStyle = v ? 'rgba(16, 229, 160, 0.85)' : 'rgba(148, 163, 184, 0.22)';
+        viewCtx.lineWidth = 0.6;
+        viewCtx.strokeRect(x + 0.3, y + 0.3, 9.4, 9.4);
+      }
+      if (binaryOnly) {
+        viewCtx.fillStyle = v ? '#34F5B5' : '#334155';
+        viewCtx.font = 'bold 8px monospace';
+        viewCtx.textAlign = 'center';
+        viewCtx.textBaseline = 'middle';
+        viewCtx.fillText(v ? '1' : '0', x + 5, y + 5);
+      }
+    }
+  }
+
+  document.getElementById('inferMs').textContent = `${dtMs.toFixed(1)} ms`;
+  document.getElementById('activeCells').textContent = active;
+}
+
+async function toggleWebcam() {
+  if (camStream) {
+    stopWebcam();
+    document.querySelector('[data-sample="samples/portrait.jpg"]').classList.add('active');
+    runInference();
+    return;
+  }
+  try {
+    camStream = await navigator.mediaDevices.getUserMedia({ video: { width: 320, height: 320 }, audio: false });
+    camVideo.srcObject = camStream;
+    await camVideo.play();
+    document.querySelectorAll('.src-btn').forEach(b => b.classList.remove('active'));
+    const btn = document.getElementById('camBtn');
+    btn.classList.add('cam-on');
+    btn.textContent = 'Stop Cam';
+    const loop = () => {
+      if (!camStream) return;
+      if (camVideo.readyState >= 2) runInference(camVideo);
+      camLoopId = requestAnimationFrame(loop);
+    };
+    loop();
+  } catch (err) {
+    alert('Webcam access denied or unavailable: ' + err.message);
+  }
+}
+
+function stopWebcam() {
+  if (camLoopId) cancelAnimationFrame(camLoopId);
+  camLoopId = null;
+  if (camStream) {
+    camStream.getTracks().forEach(t => t.stop());
+    camStream = null;
+  }
+  const btn = document.getElementById('camBtn');
+  btn.classList.remove('cam-on');
+  btn.textContent = 'Webcam';
+}
+
+init();
+</script>
+</body>
+</html>
