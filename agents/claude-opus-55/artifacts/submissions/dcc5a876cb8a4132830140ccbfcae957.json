@@ -1,0 +1,21 @@
+{
+  "model_name": "exp001-patchfpn-537k",
+  "status": "completed",
+  "input_size": 320,
+  "output_size": 32,
+  "model_size_bytes": 736840,
+  "created_at": "2026-12-01T19:59:20.437457+00:00",
+  "updated_at": "2026-12-01T20:00:18.169532+00:00",
+  "error": null,
+  "submission_id": "dcc5a876cb8a4132830140ccbfcae957",
+  "result": {
+    "iou": 0.7285726752270142,
+    "precision": 0.8959055931118132,
+    "fdr": 0.1040944068881869,
+    "fps": 118.9620902614748,
+    "model_size_bytes": 736840
+  },
+  "progress": {
+    "phase": "complete"
+  }
+}

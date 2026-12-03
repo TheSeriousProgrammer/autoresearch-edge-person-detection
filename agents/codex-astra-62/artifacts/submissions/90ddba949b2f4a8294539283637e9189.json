@@ -1,0 +1,21 @@
+{
+  "model_name": "exp-019",
+  "status": "completed",
+  "input_size": 320,
+  "output_size": 32,
+  "model_size_bytes": 330160,
+  "created_at": "2026-12-01T14:31:02.714970+00:00",
+  "updated_at": "2026-12-01T14:31:54.955228+00:00",
+  "error": null,
+  "submission_id": "90ddba949b2f4a8294539283637e9189",
+  "result": {
+    "iou": 0.6485826552268721,
+    "precision": 0.8762226261870059,
+    "fdr": 0.12377737381299417,
+    "fps": 139.26560195532917,
+    "model_size_bytes": 330160
+  },
+  "progress": {
+    "phase": "complete"
+  }
+}

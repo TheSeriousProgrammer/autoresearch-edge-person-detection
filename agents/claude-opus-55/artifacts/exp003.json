@@ -1,0 +1,5 @@
+{"description": "Patchify-stem (5x5/s5) MobileNetV2-style encoder + FPN-lite decoder emitting exactly 32x32 with image-level presence gate (537K params); trained from scratch on COCO train2017 (5k dev held out), 80 epochs with knowledge distillation from a 6.3M-param same-family teacher trained on the same split; full INT8 PTQ; thresholds in-graph.",
+ "changes": "Same architecture/export as exp002; adds online KD (BCE to teacher sigmoid per cell + presence KD) from teacher1 (6.3M params, dev IoU 0.7625 float).",
+ "hypothesis": "Teacher soft targets improve the compact student by ~+0.01 IoU at identical Pi FPS (~119) and bytes.",
+ "parent_submission_ids": ["08f517ac559e45eab8e8d25aa7be6fef"],
+ "local_evidence": "Commit 0d0f232. Local dev split (5000 imgs, NOT official): IoU=0.7604, Precision=0.9054; 736,840 bytes; host 2-thread FPS ~390."}

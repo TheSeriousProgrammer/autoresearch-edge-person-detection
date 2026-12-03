@@ -1,0 +1,25 @@
+# Private runtime state and environments never belong in experiment commits.
+*.env
+*.env.*
+.env
+.env.*
+.codex/
+.claude/
+.claude.json
+.gemini/
+.config/
+.cache/
+.local/
+.venv/
+__pycache__/
+*.py[cod]
+# Keep code, experiment JSON, compact reports and candidate TFLite files.
+# Large training checkpoints stay on disk but out of Git.
+checkpoints/
+runs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.h5
+*.keras

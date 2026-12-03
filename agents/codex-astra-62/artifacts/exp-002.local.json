@@ -1,0 +1,28 @@
+{
+  "configuration": {
+    "name": "exp-002",
+    "scale": 0.75,
+    "epochs": 14,
+    "limit": 16384,
+    "batch": 64,
+    "lr": 0.001,
+    "resume": "exp-001",
+    "compact": true,
+    "grid_stem": false,
+    "direct_input": true,
+    "smoke": false
+  },
+  "logit_threshold": 1.5,
+  "float_dev": {
+    "iou": 0.5437543489408065,
+    "precision": 0.8908264891305869,
+    "fdr": 0.10917351086941307
+  },
+  "host_fps": 269.58452301875593,
+  "bytes": 300192,
+  "int8_tensors": 101,
+  "iou": 0.5446740870534956,
+  "precision": 0.8936063906539685,
+  "fdr": 0.10639360934603148,
+  "dev_images": 2048
+}

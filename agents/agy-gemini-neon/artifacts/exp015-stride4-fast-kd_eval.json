@@ -1,0 +1,90 @@
+{
+  "out_path": "/sandbox/work/artifacts/exp015-stride4-fast-kd.tflite",
+  "size_bytes": 472368,
+  "parity_max_diff": 3.814697265625e-06,
+  "calibrated_threshold": 0.7000000000000002,
+  "inspect": {
+    "size_bytes": 472368,
+    "num_signatures": 1,
+    "signatures": {
+      "serving_default": {
+        "inputs": [
+          "image"
+        ],
+        "outputs": [
+          "output_0"
+        ]
+      }
+    },
+    "input_shape": [
+      1,
+      320,
+      320,
+      3
+    ],
+    "input_dtype": "uint8",
+    "output_shape": [
+      1,
+      32,
+      32,
+      1
+    ],
+    "output_dtype": "uint8",
+    "tensor_dtypes": {
+      "uint8": 2,
+      "int32": 31,
+      "int8": 68,
+      "float32": 1,
+      "bool": 1
+    },
+    "op_counts": {
+      "CAST": 2,
+      "QUANTIZE": 1,
+      "SUB": 1,
+      "CONV_2D": 20,
+      "DEPTHWISE_CONV_2D": 7,
+      "ADD": 6,
+      "MEAN": 1,
+      "RESIZE_NEAREST_NEIGHBOR": 2,
+      "RESIZE_BILINEAR": 1,
+      "GREATER": 1,
+      "DELEGATE": 3
+    },
+    "num_ops": 45
+  },
+  "gate": {
+    "gate_passed": true,
+    "probe_means": {
+      "black": 0.0,
+      "white": 0.0,
+      "rand": 0.0
+    },
+    "local_cpu_fps": 459.7472692080421,
+    "local_cpu_ms": 2.1751080799731426
+  },
+  "dev": {
+    "iou": 0.7536521845064478,
+    "precision": 0.9120691203069239,
+    "fdr": 0.08793087969307614,
+    "pos_iou": 0.563506845887028,
+    "pos_precision": 0.8660601992110845,
+    "neg_exact_acc": 0.9626364399664148,
+    "n_images": 5000,
+    "n_pos": 2618,
+    "n_neg": 2382,
+    "eval_seconds": 10.19266486899869,
+    "eval_fps": 490.54884706429
+  },
+  "fp32_dev": {
+    "iou": 0.7550757394593124,
+    "precision": 0.9117247206701861,
+    "fdr": 0.08827527932981388,
+    "pos_iou": 0.566225629219466,
+    "pos_precision": 0.8654024458941675,
+    "neg_exact_acc": 0.9626364399664148,
+    "n_images": 5000,
+    "n_pos": 2618,
+    "n_neg": 2382,
+    "threshold": 0.7000000000000002
+  }
+}

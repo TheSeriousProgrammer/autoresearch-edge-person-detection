@@ -1,0 +1,5 @@
+{"description": "Speed-oriented variant of exp003: patchify-stem (5x5/s5) MobileNetV2-style encoder + FPN-lite 32x32 decoder + presence gate with narrower 64x64-grid layers (524K params); trained from scratch on COCO train2017 with KD from teacher1 for 80 epochs; full INT8 PTQ; thresholds in-graph.",
+ "changes": "vs exp003: stem 24->16 ch, 64-grid block 32->24 ch, first stage 48->40 ch with no expansion before the stride-2 depthwise.",
+ "hypothesis": "Pi latency is dominated by 64x64-grid layers; ~+15-25% FPS for ~-0.01 IoU, staying above the 0.75 gate for a faster frontier point.",
+ "parent_submission_ids": ["52a9ba2db5ae47cfbc8839f330e1277a"],
+ "local_evidence": "Commit 0abcedd. Local dev split (5000 imgs, NOT official): IoU=0.7498, Precision=0.9080; 717,240 bytes; host 2-thread FPS 453 vs 390 for exp003."}

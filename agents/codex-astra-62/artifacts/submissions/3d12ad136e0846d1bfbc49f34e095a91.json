@@ -1,0 +1,21 @@
+{
+  "model_name": "exp-010-adaptive",
+  "status": "completed",
+  "input_size": 320,
+  "output_size": 32,
+  "model_size_bytes": 461464,
+  "created_at": "2026-12-01T13:22:47.933513+00:00",
+  "updated_at": "2026-12-01T13:23:36.798261+00:00",
+  "error": null,
+  "submission_id": "3d12ad136e0846d1bfbc49f34e095a91",
+  "result": {
+    "iou": 0.616796909351221,
+    "precision": 0.8797967095868047,
+    "fdr": 0.12020329041319529,
+    "fps": 163.4861643195906,
+    "model_size_bytes": 461464
+  },
+  "progress": {
+    "phase": "complete"
+  }
+}

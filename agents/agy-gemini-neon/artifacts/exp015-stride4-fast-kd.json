@@ -1,0 +1,10 @@
+{
+  "description": "Stride4Net-Fast-KD: Pi-4-calibrated overlapping 5x5 stride-4 backbone (320->80->40->20->10, channels=[28,64,136], depths=[1,2,3], expand=3, dw_kernels=[3,5,5], fpn_ch=32, AdditiveGlobalContext; 363K params, 71.2M MACs, 472 KB W8A8). Trained 26 epochs with sharp KD (T=1.0, kd_w=1.2) from 16.9M ResNetSEFPNTeacher (0.8304 TTA dev IoU) and balanced posIoU-focused loss, exported pure W8A8 INT8 with calibrated threshold (th=0.70).",
+  "changes": "Compared to exp-010 (408 KB, 67.7M MACs, 0.7540 IoU, 124.4 Pi FPS), shifted channel allocation from 40x40 (32->28) into 10x10 (120->136) and trained 26 epochs with kd_w=1.2 (+0.0015 local dev IoU, +0.0038 local Precision).",
+  "hypothesis": "Will clear both updated Pareto gates with higher IoU (~0.755+) and higher Precision (~0.922+) than exp-010 at ~120 Pi 4 FPS and 472 KB.",
+  "parent_submission_ids": [
+    "ffe430f0e6054acbbe2409d9baff5863",
+    "604619af109048edbf1c554376a1071a"
+  ],
+  "local_evidence": "Commit c9900e6. Local dev_v1 (5,000 imgs, NOT official): FP32 IoU=0.7551; exported pure W8A8 INT8 IoU=0.7537, Precision=0.9121, FDR=0.0879 (posIoU=0.5635, negAcc=0.9626), 472,368 B, parity=3.81e-6, gate=True."
+}

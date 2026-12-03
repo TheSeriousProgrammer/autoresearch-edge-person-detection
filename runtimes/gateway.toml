@@ -1,0 +1,17 @@
+# Merge these settings into the package-managed gateway configuration.
+# The package owns TLS, authentication, state and service startup.
+[openshell]
+version = 2
+
+[openshell.gateway]
+compute_driver = "docker"
+policy_validation_failure_mode = "fail_closed"
+
+[openshell.drivers.docker]
+allow_driver_config = true
+enable_bind_mounts = true
+sandbox_pids_limit = 512
+image_pull_policy = "if_not_present"
+# OpenShell 0.1.9/0.1.10 cannot label-authorize bind mounts.
+[openshell.drivers.docker.resource_admission]
+enabled = false

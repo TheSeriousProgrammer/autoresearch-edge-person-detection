@@ -1,0 +1,22 @@
+{
+  "source": "exp-020",
+  "threshold": 2.75,
+  "peak_weight": -0.5,
+  "mean_weight": 0.0,
+  "float_dev": {
+    "iou": 0.6530257062683593,
+    "precision": 0.9066696704136438,
+    "fdr": 0.09333032958635623,
+    "positive_iou": 0.36067529584590813,
+    "empty_prediction_rate": 0.6484375
+  },
+  "host_fps": 414.833976826795,
+  "bytes": 318976,
+  "int8_tensors": 81,
+  "iou": 0.6510305652593157,
+  "precision": 0.9070190695304581,
+  "fdr": 0.09298093046954192,
+  "positive_iou": 0.35759540683740365,
+  "empty_prediction_rate": 0.6494140625,
+  "dev_images": 2048
+}

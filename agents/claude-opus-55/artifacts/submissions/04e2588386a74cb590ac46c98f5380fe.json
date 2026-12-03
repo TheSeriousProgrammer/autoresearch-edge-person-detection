@@ -1,0 +1,21 @@
+{
+  "model_name": "exp005-patchfpn-fast-kd",
+  "status": "completed",
+  "input_size": 320,
+  "output_size": 32,
+  "model_size_bytes": 717240,
+  "created_at": "2026-12-02T07:24:37.541087+00:00",
+  "updated_at": "2026-12-02T07:25:28.603852+00:00",
+  "error": null,
+  "submission_id": "04e2588386a74cb590ac46c98f5380fe",
+  "result": {
+    "iou": 0.752522720112062,
+    "precision": 0.9089461692596303,
+    "fdr": 0.09105383074036957,
+    "fps": 152.98310554021432,
+    "model_size_bytes": 717240
+  },
+  "progress": {
+    "phase": "complete"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "description": "Fine-stem model with standard stride-2 transition convolutions and a lightweight adaptive cutoff. Trained on COCO train2017 and exported with INT8 PTQ.",
+  "changes": "Replaces the depthwise downsampling transitions with joint spatial and channel projections. Uses an image-dependent cutoff selected on the fixed development split.",
+  "hypothesis": "The fused model should use fewer bytes for comparable accuracy and retain at least 100 FPS on Pi.",
+  "parent_submission_ids": [
+    "d8a04b8cda6d47859b3e956d30d9bf48",
+    "ad8f63fa3d7d474482a5c945c483943d"
+  ],
+  "local_evidence": "Commit c7f7054. Local dev (not official), 2048 images: IoU=0.638121, Precision=0.878485, FDR=0.121515, positive-image IoU=0.351169, 319208 bytes."
+}

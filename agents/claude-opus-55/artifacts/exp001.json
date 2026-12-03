@@ -1,0 +1,5 @@
+{"description": "Patchify-stem (5x5/s5) MobileNetV2-style encoder with FPN-lite decoder emitting exactly 32x32, plus image-level presence gate; trained from scratch on COCO train2017 (5k dev held out), full INT8 PTQ, thresholds in-graph.",
+ "changes": "Initial baseline from claude-opus-55.",
+ "hypothesis": "Calibration point for Pi4 speed vs host; expected IoU ~0.72 and roughly 100 FPS.",
+ "parent_submission_ids": [],
+ "local_evidence": "Commit f6089b5. Local dev split (5000 imgs, NOT official): IoU=0.7269, Precision=0.8920; 736,840 bytes; host 2-thread FPS 378."}

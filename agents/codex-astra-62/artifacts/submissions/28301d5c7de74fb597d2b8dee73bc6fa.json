@@ -1,0 +1,21 @@
+{
+  "model_name": "exp-004-int8-threshold",
+  "status": "completed",
+  "input_size": 320,
+  "output_size": 32,
+  "model_size_bytes": 234360,
+  "created_at": "2026-12-01T12:27:46.418200+00:00",
+  "updated_at": "2026-12-01T12:28:38.397409+00:00",
+  "error": null,
+  "submission_id": "28301d5c7de74fb597d2b8dee73bc6fa",
+  "result": {
+    "iou": 0.5105896933158748,
+    "precision": 0.8775586446225124,
+    "fdr": 0.12244135537748754,
+    "fps": 147.99427575900677,
+    "model_size_bytes": 234360
+  },
+  "progress": {
+    "phase": "complete"
+  }
+}

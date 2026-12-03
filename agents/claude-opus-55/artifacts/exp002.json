@@ -1,0 +1,5 @@
+{"description": "Patchify-stem (5x5/s5) MobileNetV2-style encoder + FPN-lite decoder emitting exactly 32x32, with image-level presence gate; trained from scratch on COCO train2017 (5k dev held out) for 80 epochs; full INT8 PTQ; thresholds in-graph.",
+ "changes": "Same architecture/export as parent exp001; training extended from 30 to 80 epochs.",
+ "hypothesis": "exp001 was undertrained; longer schedule raises IoU ~+0.02 at identical Pi FPS (~119).",
+ "parent_submission_ids": ["dcc5a876cb8a4132830140ccbfcae957"],
+ "local_evidence": "Commit 3ab829a. Local dev split (5000 imgs, NOT official): IoU=0.7491, Precision=0.8965; 736,840 bytes; host 2-thread FPS ~370."}

@@ -1,0 +1,112 @@
+{
+  "out_path": "/sandbox/work/artifacts/exp017-patchfpn-pico-kd.tflite",
+  "size_bytes": 213480,
+  "parity_max_diff": 5.4836273193359375e-06,
+  "calibrated_threshold": 0.4500000000000002,
+  "inspect": {
+    "size_bytes": 213480,
+    "num_signatures": 1,
+    "signatures": {
+      "serving_default": {
+        "inputs": [
+          "image"
+        ],
+        "outputs": [
+          "output_0"
+        ]
+      }
+    },
+    "input_shape": [
+      1,
+      320,
+      320,
+      3
+    ],
+    "input_dtype": "uint8",
+    "output_shape": [
+      1,
+      32,
+      32,
+      1
+    ],
+    "output_dtype": "uint8",
+    "tensor_dtypes": {
+      "uint8": 2,
+      "int32": 31,
+      "int8": 68,
+      "float32": 1,
+      "bool": 1
+    },
+    "op_counts": {
+      "CAST": 2,
+      "QUANTIZE": 1,
+      "CONV_2D": 21,
+      "DEPTHWISE_CONV_2D": 7,
+      "ADD": 7,
+      "MEAN": 1,
+      "RESIZE_NEAREST_NEIGHBOR": 2,
+      "GREATER": 1,
+      "DELEGATE": 3
+    },
+    "num_ops": 45
+  },
+  "gate": {
+    "gate_passed": true,
+    "probe_means": {
+      "black": 0.0,
+      "white": 0.0,
+      "rand": 0.0
+    },
+    "local_cpu_fps": 786.7997969401272,
+    "local_cpu_ms": 1.2709713498770725
+  },
+  "dev": {
+    "iou": 0.7345296791689907,
+    "precision": 0.9033591564939921,
+    "fdr": 0.0966408435060079,
+    "pos_iou": 0.5330971718277134,
+    "pos_precision": 0.8555369680939499,
+    "neg_exact_acc": 0.9559193954659949,
+    "n_images": 5000,
+    "n_pos": 2618,
+    "n_neg": 2382,
+    "eval_seconds": 5.2196359320078045,
+    "eval_fps": 957.9212161788996
+  },
+  "name": "exp017-patchfpn-pico-kd",
+  "cfg": {
+    "arch": "PatchFPN",
+    "stem_ch": 16,
+    "channels": [
+      24,
+      48,
+      96
+    ],
+    "depths": [
+      1,
+      2,
+      2
+    ],
+    "expand": 3,
+    "dw_kernels": [
+      3,
+      5,
+      5
+    ],
+    "fpn_ch": 24
+  },
+  "n_params": 141009,
+  "fp32_dev": {
+    "iou": 0.7355299273304374,
+    "precision": 0.9118987513122511,
+    "fdr": 0.08810124868774902,
+    "pos_iou": 0.5281320231673747,
+    "pos_precision": 0.8649708772197306,
+    "neg_exact_acc": 0.9634760705289672,
+    "n_images": 5000,
+    "n_pos": 2618,
+    "n_neg": 2382,
+    "threshold": 0.7000000000000002
+  },
+  "qat_dev": null
+}

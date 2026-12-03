@@ -1,0 +1,12 @@
+{
+  "integer_threshold": 61,
+  "host_fps": 254.12217488226145,
+  "bytes": 234360,
+  "int8_tensors": 89,
+  "iou": 0.5483138406120907,
+  "precision": 0.89432089235627,
+  "fdr": 0.10567910764373001,
+  "positive_iou": 0.20353966624107944,
+  "empty_prediction_rate": 0.64453125,
+  "dev_images": 2048
+}

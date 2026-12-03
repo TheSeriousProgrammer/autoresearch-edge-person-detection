@@ -1,0 +1,9 @@
+{
+  "description": "Fused-downsampling segmenter with a 32-unit per-image overlap-trained cutoff head and INT8 PTQ.",
+  "changes": "Trained the cutoff head on 32,768 images instead of 8,192 and doubled its hidden width. Segmentation weights are unchanged.",
+  "hypothesis": "Greater head training coverage can improve image-dependent IoU calibration at a small size and Pi throughput cost.",
+  "parent_submission_ids": [
+    "45d02ca10f454ccd8e2801feed78fc95"
+  ],
+  "local_evidence": "Commit a1b59ce. Local dev (not official): IoU=0.673347, Precision=0.874366, positive-image IoU=0.399216, 330160 bytes."
+}

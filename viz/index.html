@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COCO · Person segmentation explorer</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#0c1018;color:#e8eef7}
+*{box-sizing:border-box}body{margin:0}header{padding:24px 32px;border-bottom:1px solid #273143}h1{font-size:23px;margin:0 0 6px}header p{margin:0;color:#95a4b9;font-size:14px}.layout{display:grid;grid-template-columns:290px 1fr;min-height:calc(100vh - 104px)}aside{padding:24px;border-right:1px solid #273143;background:#111722}label{display:block;font-size:14px;margin-bottom:12px}h2{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#8e9db3;margin:28px 0 14px}h2:first-child{margin-top:0}select,input[type=number]{width:100%;background:#1a2332;color:#e8eef7;border:1px solid #354158;border-radius:7px;padding:9px;margin:5px 0 10px}input[type=range]{width:100%;accent-color:#2be2ae}input[type=checkbox]{accent-color:#2be2ae;margin-right:8px}button{background:#202d40;color:#edf5ff;border:1px solid #3a4a62;border-radius:7px;padding:9px 12px;cursor:pointer}button:hover{background:#30435e}button:disabled{opacity:.4;cursor:default}.buttons{display:flex;gap:7px}.buttons button{flex:1}.muted,small{color:#95a4b9;font-size:12px;line-height:1.6}.value{float:right;color:#2be2ae}main{padding:24px;min-width:0}.topline{display:flex;justify-content:space-between;gap:12px;margin-bottom:18px;font-size:14px}.stage{min-height:360px;background:repeating-conic-gradient(#151d2a 0% 25%,#111824 0% 50%) 50%/24px 24px;border:1px solid #29374c;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}canvas{display:block;max-width:100%;height:auto;box-shadow:0 8px 32px #0006}.legend{display:flex;gap:24px;margin:16px 0;font-size:12px;color:#aebbd0}.dot{display:inline-block;width:10px;height:10px;background:#2be2ae;border-radius:2px;margin-right:7px}.dot.centroid{background:#ffbd66;border-radius:50%}#status{min-height:24px;color:#95a4b9;font-size:13px}#status.error{color:#ff8b8b}table{width:100%;font-size:12px;border-collapse:collapse;margin-top:12px}th,td{text-align:left;padding:7px;border-bottom:1px solid #273143}th{color:#95a4b9}details{margin-top:20px}summary{cursor:pointer;font-size:13px}@media(max-width:800px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid #273143}header,main{padding:18px}.stage{min-height:200px;padding:6px}}
+</style>
+</head>
+<body>
+<header><h1>Person segmentation explorer</h1><p>MS COCO 2017 validation · Square inputs, coarse masks & instance centroids</p></header>
+<div class="layout">
+<aside>
+<h2>Image browser</h2>
+<label><input id="onlyPeople" type="checkbox" checked>Only images containing people</label>
+<select id="images" aria-label="Choose COCO image"></select>
+<div class="buttons"><button id="prev">← Prev</button><button id="random">Shuffle</button><button id="next">Next →</button></div>
+<p id="position" class="muted"></p>
+<h2>Square input</h2>
+<label for="inputSize">Input resolution</label>
+<select id="inputSize"><option value="640">640 × 640</option><option value="320" selected>320 × 320</option><option value="160">160 × 160</option><option value="80">80 × 80</option><option value="64">64 × 64</option></select>
+<p id="resolution" class="muted"></p>
+<p class="muted">Largest centered 1:1 crop, then smooth resize to the selected input. Preview enlarged to 640 × 640 without smoothing so input pixels stay visible.</p>
+<h2>Mask scaler</h2>
+<label for="maskSize">Mask output resolution</label>
+<select id="maskSize"><option value="native">Full crop ground truth</option><option value="input">Same as input</option><option value="320">320 × 320</option><option value="160">160 × 160</option><option value="80">80 × 80</option><option value="64">64 × 64</option><option value="40">40 × 40</option><option value="32" selected>32 × 32</option><option value="20">20 × 20</option><option value="16">16 × 16</option><option value="10">10 × 10</option><option value="8">8 × 8</option></select>
+<label for="maskSampling">Mask downsampling</label>
+<select id="maskSampling"><option value="majority">Area coverage + threshold</option><option value="nearest">Nearest neighbor</option></select>
+<label for="threshold">Coverage threshold <span id="thresholdValue" class="value">50%</span></label>
+<input id="threshold" type="range" min="1" max="100" value="50">
+<p id="maskResolution" class="muted"></p>
+<h2>Ground-truth overlays</h2>
+<label><input id="showMask" type="checkbox" checked>Person mask (merged)</label>
+<label><input id="showCentroids" type="checkbox" checked>Per-person centroids</label>
+<label><input id="showLabels" type="checkbox" checked>Centroid labels</label>
+<p class="muted">Coarse masks simulate an output grid, not model predictions. Expansion is discrete (nearest neighbor). Centroids use each cropped ground-truth instance, not the coarse merged mask; crowd regions have no individual centroid.</p>
+</aside>
+<main>
+<div class="topline"><strong id="filename">Loading dataset…</strong><span id="stats"></span></div>
+<div class="stage"><canvas id="canvas" width="640" height="640" aria-label="Square COCO input with rescaled segmentation and centroid overlays"></canvas></div>
+<div style="max-width:640px;margin:16px auto 0">
+<label for="opacity">Mask opacity <span id="opacityValue" class="value">40%</span></label>
+<input id="opacity" type="range" min="0" max="100" value="40">
+</div>
+<div class="legend"><span><i class="dot"></i>Merged person segmentation</span><span><i class="dot centroid"></i>Instance mask centroid</span></div>
+<div id="status" role="status" aria-live="polite"></div>
+<details><summary>Centroid coordinates (selected input pixels)</summary><p class="muted">Recomputed from each instance after the square crop, then scaled into input coordinates. Instances fully outside the crop are omitted. Mask area is in native crop pixels. Centroids do not move with mask-output resolution; a centroid can fall outside a concave mask.</p><table><thead><tr><th>Label</th><th>Annotation ID</th><th>X</th><th>Y</th><th>Crop mask pixels</th></tr></thead><tbody id="centroidRows"></tbody></table></details>
+</main>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const canvas = $('canvas'), ctx = canvas.getContext('2d');
+const low = document.createElement('canvas'), lowCtx = low.getContext('2d');
+const maskCanvas = document.createElement('canvas'), maskCtx = maskCanvas.getContext('2d');
+let allImages = [], filtered = [], current = null, source = null, overlay = null, request = 0;
+let nativeMask = null, renderKey = '', cachedMask = null;
+async function json(url) { const response = await fetch(url); if (!response.ok) throw Error(await response.text()); return response.json(); }
+function loadImage(url) { return new Promise((resolve,reject) => {const im = new Image(); im.onload=()=>resolve(im); im.onerror=()=>reject(Error('Could not load '+url)); im.src=url;}); }
+function status(text, error=false) {$('status').textContent=text; $('status').classList.toggle('error',error);}
+// Area-weighted coverage for any grid ratio; nearest uses destination pixel centers.
+function resizeMask(src, size, target, method, threshold) {
+  const out = new Uint8Array(target * target), scale = size / target;
+  for (let y=0; y<target; y++) for (let x=0; x<target; x++) {
+    if (method === 'nearest') {
+      out[y*target+x] = src[Math.min(size-1,Math.floor((y+0.5)*scale))*size + Math.min(size-1,Math.floor((x+0.5)*scale))];
+      continue;
+    }
+    const x0=x*scale, x1=(x+1)*scale, y0=y*scale, y1=(y+1)*scale;
+    let coverage=0;
+    for(let yy=Math.floor(y0); yy<Math.min(size,Math.ceil(y1)); yy++)
+      for(let xx=Math.floor(x0); xx<Math.min(size,Math.ceil(x1)); xx++)
+        coverage += src[yy*size+xx] * (Math.min(xx+1,x1)-Math.max(xx,x0)) * (Math.min(yy+1,y1)-Math.max(yy,y0));
+    out[y*target+x] = coverage / (scale*scale) + 1e-10 >= threshold ? 1 : 0;
+  }
+  return out;
+}
+function render() {
+  $('opacityValue').textContent = $('opacity').value+'%';
+  $('thresholdValue').textContent = $('threshold').value+'%';
+  $('threshold').disabled = $('maskSampling').value === 'nearest' || $('maskSize').value === 'native';
+  if (!current || !source) return;
+  const input=+$('inputSize').value, crop=current.crop, w=640, h=640;
+  const maskSize=$('maskSize').value === 'native' ? crop.size : $('maskSize').value === 'input' ? input : +$('maskSize').value;
+  $('resolution').textContent=`${current.width} × ${current.height} → crop ${crop.size} × ${crop.size} at (${crop.x}, ${crop.y}) → ${input} × ${input}`;
+  $('maskResolution').textContent=$('maskSize').value === 'native' ? `Native ${crop.size} × ${crop.size} mask → preview` : `GT → ${input} × ${input} input grid → ${maskSize} × ${maskSize} output → discrete expansion`;
+  low.width=input;low.height=input;lowCtx.imageSmoothingEnabled=true;lowCtx.imageSmoothingQuality='high';
+  lowCtx.drawImage(source,crop.x,crop.y,crop.size,crop.size,0,0,input,input);
+  const key=[current.id,input,$('maskSize').value,$('maskSampling').value,$('threshold').value].join(':');
+  if(key!==renderKey) {
+    let pixels=nativeMask;
+    if($('maskSize').value!=='native') {
+      pixels=resizeMask(nativeMask,crop.size,input,'nearest',0.5);
+      pixels=resizeMask(pixels,input,maskSize,$('maskSampling').value,+$('threshold').value/100);
+    }
+    maskCanvas.width=maskSize;maskCanvas.height=maskSize;
+    const rgba=maskCtx.createImageData(maskSize,maskSize);
+    for(let i=0;i<pixels.length;i++) if(pixels[i]){rgba.data[i*4]=43;rgba.data[i*4+1]=226;rgba.data[i*4+2]=174;rgba.data[i*4+3]=255;}
+    maskCtx.putImageData(rgba,0,0);cachedMask=maskCanvas;renderKey=key;
+  }
+  canvas.width=w;canvas.height=h;ctx.imageSmoothingEnabled=false;
+  ctx.drawImage(low,0,0,w,h);
+  if ($('showMask').checked && cachedMask) {ctx.globalAlpha=+$('opacity').value/100;ctx.drawImage(cachedMask,0,0,w,h);ctx.globalAlpha=1;}
+  if ($('showCentroids').checked) current.centroids.forEach((point,i)=>{
+    const c={x:point.x*w/crop.size,y:point.y*h/crop.size};
+    ctx.strokeStyle='#101722';ctx.fillStyle='#ffbd66';ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(c.x,c.y,5,0,2*Math.PI);ctx.fill();ctx.stroke();
+    ctx.strokeStyle='#ffbd66';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(c.x-9,c.y);ctx.lineTo(c.x+9,c.y);ctx.moveTo(c.x,c.y-9);ctx.lineTo(c.x,c.y+9);ctx.stroke();
+    if($('showLabels').checked){ctx.font='bold 13px system-ui';const text=String(i+1),tw=ctx.measureText(text).width;const tx=Math.min(w-tw-8,Math.max(2,c.x+10)),ty=Math.max(15,c.y-8);ctx.fillStyle='#101722';ctx.fillRect(tx-3,ty-13,tw+6,18);ctx.fillStyle='#ffbd66';ctx.fillText(text,tx,ty);}
+  });
+  $('stats').textContent=`Input ${input}² · Mask ${maskSize}² · ${current.centroids.length} people in crop`;
+  $('centroidRows').replaceChildren();
+  current.centroids.forEach((c,i)=>{const row=document.createElement('tr');[i+1,c.id,(c.x*input/crop.size).toFixed(2),(c.y*input/crop.size).toFixed(2),c.pixels.toLocaleString()].forEach(value=>{const cell=document.createElement('td');cell.textContent=value;row.append(cell);});$('centroidRows').append(row);});
+}
+async function selectImage() {
+  const id=+$('images').value, token=++request;
+  if(!id) return;
+  status('Loading image and ground-truth masks…');
+  const index=filtered.findIndex(im=>im.id===id);
+  $('position').textContent=`${index+1} / ${filtered.length} images`;
+  $('prev').disabled=index<=0;$('next').disabled=index>=filtered.length-1;
+  try {
+    const [info,im,mask]=await Promise.all([json('/api/image/'+id),loadImage('/images/'+id+'.jpg'),loadImage('/masks/'+id+'.png')]);
+    if(token!==request)return;
+    current=info;source=im;overlay=mask;
+    const temp=document.createElement('canvas');temp.width=info.crop.size;temp.height=info.crop.size;
+    const tempCtx=temp.getContext('2d');tempCtx.drawImage(mask,0,0);
+    const rgba=tempCtx.getImageData(0,0,temp.width,temp.height).data;
+    nativeMask=new Uint8Array(temp.width*temp.height);
+    for(let i=0;i<nativeMask.length;i++)nativeMask[i]=rgba[i*4+3]>0?1:0;
+    renderKey='';
+    $('filename').textContent=info.file_name;
+    status(`${info.mask_pixels.toLocaleString()} person-mask pixels${info.crowd_regions ? ` · ${info.crowd_regions} crowd region(s), excluded from centroids` : ''}`);
+    render();
+  } catch(error) {if(token===request)status(error.message,true);}
+}
+function filterImages() {
+  const previous=+$('images').value;
+  filtered=allImages.filter(im=>!$('onlyPeople').checked||im.has_person);
+  $('images').replaceChildren(...filtered.map(im=>{const o=document.createElement('option');o.value=im.id;o.textContent=`${im.file_name} · ${im.people} people`;return o;}));
+  if(filtered.some(im=>im.id===previous))$('images').value=previous;
+  selectImage();
+}
+$('images').onchange=selectImage;$('onlyPeople').onchange=filterImages;
+for(const id of ['inputSize','maskSize','maskSampling','threshold','opacity','showMask','showCentroids','showLabels']) $(id).addEventListener('input',render);
+function step(delta){const i=filtered.findIndex(im=>im.id===+$('images').value);const next=filtered[i+delta];if(next){$('images').value=next.id;selectImage();}}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('random').onclick=()=>{if(filtered.length){$('images').value=filtered[Math.floor(Math.random()*filtered.length)].id;selectImage();}};
+document.addEventListener('keydown',event=>{if(['INPUT','SELECT','TEXTAREA'].includes(event.target.tagName))return;if(event.key==='ArrowLeft'){event.preventDefault();step(-1);}if(event.key==='ArrowRight'){event.preventDefault();step(1);}});
+json('/api/images').then(images=>{allImages=images;filterImages();}).catch(error=>status(error.message,true));
+</script>
+</body>
+</html>

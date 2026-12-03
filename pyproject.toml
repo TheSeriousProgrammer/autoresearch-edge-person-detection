@@ -1,0 +1,18 @@
+[project]
+name = "edge-person-detection-eval"
+version = "0.1.0"
+description = "COCO GPU accuracy evaluation and Raspberry Pi inference benchmarking"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=1.24",
+    "pillow>=10",
+    "pycocotools>=2.0.7",
+    "ai-edge-litert==2.4.0",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "python-multipart>=0.0.18",
+    "httpx>=0.27",
+]
+
+[tool.uv]
+package = false

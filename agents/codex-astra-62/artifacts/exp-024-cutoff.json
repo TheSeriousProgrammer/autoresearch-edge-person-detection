@@ -1,0 +1,9 @@
+{
+  "description": "Student person segmenter trained from scratch on COCO train2017 and exported with a learned image-dependent cutoff and INT8 PTQ.",
+  "changes": "Continued distillation with 65,536 training images and fitted the same 32-unit cutoff head.",
+  "hypothesis": "Test whether broader soft-target coverage improves foreground prediction at unchanged inference cost.",
+  "parent_submission_ids": [
+    "1b13c9113b2e4d70a382bc7eef3f58a1"
+  ],
+  "local_evidence": "Commit e1d2141. Local dev (not official): IoU=0.678947, Precision=0.887538, positive-image IoU=0.406670, 330152 bytes."
+}

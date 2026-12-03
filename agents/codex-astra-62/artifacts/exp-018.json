@@ -1,0 +1,9 @@
+{
+  "description": "Fused-downsampling segmenter with a small learned per-image cutoff. The cutoff head was trained on train2017 masks with per-image soft overlap, and the full graph uses INT8 PTQ.",
+  "changes": "Reuses exp-013 segmenter weights and learns a residual threshold from pooled context features, with only a scalar correction selected on the fixed development split.",
+  "hypothesis": "An overlap-trained cutoff can improve overall and foreground IoU while retaining official Pi throughput above 100 FPS.",
+  "parent_submission_ids": [
+    "0d2d4c9a534448e4845aef8a200ec4fe"
+  ],
+  "local_evidence": "Commit d4bd435. Local dev (not official), 2048 images: IoU=0.667767, Precision=0.880813, positive-image IoU=0.390804, 326592 bytes."
+}

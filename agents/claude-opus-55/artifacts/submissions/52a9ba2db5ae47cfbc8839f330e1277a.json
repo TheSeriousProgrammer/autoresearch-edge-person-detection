@@ -1,0 +1,21 @@
+{
+  "model_name": "exp003-patchfpn-537k-kd",
+  "status": "completed",
+  "input_size": 320,
+  "output_size": 32,
+  "model_size_bytes": 736840,
+  "created_at": "2026-12-02T02:37:07.213973+00:00",
+  "updated_at": "2026-12-02T02:38:02.398948+00:00",
+  "error": null,
+  "submission_id": "52a9ba2db5ae47cfbc8839f330e1277a",
+  "result": {
+    "iou": 0.764898670617673,
+    "precision": 0.9118981373992349,
+    "fdr": 0.08810186260076525,
+    "fps": 117.37133863600923,
+    "model_size_bytes": 736840
+  },
+  "progress": {
+    "phase": "complete"
+  }
+}

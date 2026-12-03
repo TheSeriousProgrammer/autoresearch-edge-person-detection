@@ -1,0 +1,9 @@
+{
+  "description": "Single compact fused-downsampling student trained with soft targets from a two-model ensemble on COCO train2017. Uses an overlap-trained per-image cutoff and INT8 PTQ.",
+  "changes": "Distilled complementary masks from the larger exp-015 model and the original student into the same deployment graph. Fitted the same cutoff architecture as exp-019.",
+  "hypothesis": "Teacher targets should improve localization and overall IoU at the same Pi model size.",
+  "parent_submission_ids": [
+    "90ddba949b2f4a8294539283637e9189"
+  ],
+  "local_evidence": "Commit 89bdea7. Local dev (not official): IoU=0.676394, Precision=0.877298, positive-image IoU=0.408439, 330160 bytes. Matched control IoU=0.672756."
+}

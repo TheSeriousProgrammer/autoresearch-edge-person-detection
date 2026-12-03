@@ -1,0 +1,9 @@
+{
+  "description": "Compact fused-downsampling segmentation with a learned-from-development image-dependent cutoff. Trained from scratch on COCO train2017 and exported as INT8 PTQ.",
+  "changes": "Continued the fused model for four epochs on 116,224 training images and selected a new peak-and-mean cutoff on the fixed development split.",
+  "hypothesis": "The near-full-data continuation should improve official overlap with almost unchanged file size and Pi throughput.",
+  "parent_submission_ids": [
+    "8b255560519e4c1fa882f26fcf3edce7"
+  ],
+  "local_evidence": "Commit 18d2f73. Local dev (not official), 2048 images: IoU=0.653884, Precision=0.890007, FDR=0.109993, positive-image IoU=0.370413, 319568 bytes."
+}

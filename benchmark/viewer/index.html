@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Try model · Autoresearch benchmark</title>
+  <link rel="stylesheet" href="/viewer-assets/viewer.css">
+</head>
+<body>
+  <header><a href="/view">← Leaderboard</a><h1>Try model</h1>
+    <p>Run a completed submission locally in your browser with sample images, your images or a webcam.</p>
+    <p class="muted">Images and camera frames never leave your device. Browser performance is not official Pi FPS;
+      this demo writes no submissions or benchmark scores.</p>
+  </header>
+  <section aria-labelledby="model-heading">
+    <h2 id="model-heading">1. Select a submission</h2>
+    <label for="models">Completed models</label>
+    <select id="models"><option value="">Choose a completed submission</option></select>
+    <button id="previous" disabled>Previous models</button><button id="next" disabled>Next models</button>
+    <span id="page-info"></span>
+    <p><button id="load" disabled>Load selected model</button></p>
+    <p id="model-info" class="muted"></p>
+    <p><a id="experiment-link" hidden>View experiment description and lineage ↗</a></p>
+    <p id="status" role="status" aria-live="polite">Choose a model to begin.</p>
+    <p class="muted">Uses LiteRT.js 2.6.0, WebAssembly CPU, one thread (separate from the official 2.4.0 runtime).
+      The first load downloads the runtime from esm.sh and jsDelivr. Some valid native models may not work
+      in this browser; errors are shown rather than substituted predictions.</p>
+  </section>
+  <section aria-labelledby="source-heading">
+    <h2 id="source-heading">2. Choose images or webcam</h2>
+    <div id="samples">
+      <button class="sample" data-image="astronaut.jpg" disabled>Sample: astronaut (person)</button>
+      <button class="sample" data-image="coffee.jpg" disabled>Sample: coffee (negative)</button>
+    </div>
+    <p class="muted">Public-domain / CC0 demo photos, not COCO validation images.
+      <a href="/viewer-assets/samples/ATTRIBUTION.md">Image credits</a></p>
+    <label for="images">Choose local images (up to 20; 20 MB each)</label>
+    <input id="images" type="file" accept="image/*" multiple disabled>
+    <div id="gallery" aria-label="Selected image gallery"></div>
+    <p><button id="camera" disabled>Start webcam</button><button id="stop" disabled>Stop webcam</button></p>
+    <p class="muted">Camera access requires HTTPS or localhost and your permission.
+      LAN HTTP usually cannot access a webcam; image selection still works.</p>
+    <label>Mask opacity <input id="opacity" type="range" min="0" max="1" step="0.05" value="0.45"></label>
+    <label><input id="overlay" type="checkbox" checked> Show mask overlay</label>
+    <p id="source-info"></p>
+    <div class="previews">
+      <figure><canvas id="preview" width="512" height="512"></canvas><figcaption>Centered square crop + mask overlay</figcaption></figure>
+      <figure><canvas id="mask" width="32" height="32"></canvas><figcaption>Raw binary output grid (white = person)</figcaption></figure>
+    </div>
+    <video id="video" muted playsinline hidden></video>
+  </section>
+  <script type="module" src="/viewer-assets/viewer.mjs"></script>
+</body>
+</html>

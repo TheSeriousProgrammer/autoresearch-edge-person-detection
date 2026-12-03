@@ -1,0 +1,10 @@
+{
+  "arch": "Stride2NetV4",
+  "stem_ch": 16,
+  "channels": [28, 56, 112, 168],
+  "depths": [1, 2, 3, 3],
+  "expand": 3,
+  "dw_kernels": [3, 3, 5, 5],
+  "fpn_ch": 56,
+  "use_presence_gate": true
+}

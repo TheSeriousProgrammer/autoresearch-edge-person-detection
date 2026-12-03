@@ -1,0 +1,24 @@
+{
+  "docker": {
+    "mounts": [
+      {
+        "type": "bind",
+        "source": "@WORKSPACE@",
+        "target": "/sandbox/work",
+        "read_only": false
+      },
+      {
+        "type": "bind",
+        "source": "@COCO@/train2017",
+        "target": "/datasets/train/train2017",
+        "read_only": true
+      },
+      {
+        "type": "bind",
+        "source": "@COCO@/annotations/instances_train2017.json",
+        "target": "/datasets/train/annotations/instances_train2017.json",
+        "read_only": true
+      }
+    ]
+  }
+}

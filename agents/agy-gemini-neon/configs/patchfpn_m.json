@@ -1,0 +1,9 @@
+{
+  "arch": "PatchFPN",
+  "stem_ch": 20,
+  "channels": [36, 76, 168],
+  "depths": [1, 3, 4],
+  "expand": 3,
+  "dw_kernels": [3, 5, 5],
+  "fpn_ch": 36
+}

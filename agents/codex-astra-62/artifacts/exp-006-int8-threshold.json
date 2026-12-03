@@ -1,0 +1,9 @@
+{
+  "description": "Compact fine-stem person segmenter trained from scratch on COCO train2017, with a native nearest-neighbor decoder and representative INT8 PTQ.",
+  "changes": "Continued the fine-stem architecture on 65,536 train images and selected the final integer threshold on the fixed held-out split.",
+  "hypothesis": "More data should improve overlap over the fine-stem baseline, at the same compact size and Pi throughput class.",
+  "parent_submission_ids": [
+    "28301d5c7de74fb597d2b8dee73bc6fa"
+  ],
+  "local_evidence": "Commit 306cc4d. Local dev (not official), 2048 images: IoU=0.587026, Precision=0.889472, FDR=0.110528, positive-image IoU=0.274680, 234360 bytes."
+}

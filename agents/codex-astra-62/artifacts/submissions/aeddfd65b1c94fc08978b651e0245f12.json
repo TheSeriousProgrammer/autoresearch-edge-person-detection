@@ -1,0 +1,21 @@
+{
+  "model_name": "exp-024-cutoff",
+  "status": "completed",
+  "input_size": 320,
+  "output_size": 32,
+  "model_size_bytes": 330152,
+  "created_at": "2026-12-01T15:18:35.284136+00:00",
+  "updated_at": "2026-12-01T15:19:26.720413+00:00",
+  "error": null,
+  "submission_id": "aeddfd65b1c94fc08978b651e0245f12",
+  "result": {
+    "iou": 0.654885319837741,
+    "precision": 0.887496495331972,
+    "fdr": 0.11250350466802815,
+    "fps": 141.4758638752513,
+    "model_size_bytes": 330152
+  },
+  "progress": {
+    "phase": "complete"
+  }
+}

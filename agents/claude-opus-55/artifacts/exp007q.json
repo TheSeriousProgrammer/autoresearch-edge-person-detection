@@ -1,0 +1,5 @@
+{"description": "Patchify-stem (5x5/s5) MobileNetV2-style encoder + FPN-lite 32x32 decoder + presence gate (537K params, same arch as exp003); trained from scratch on COCO train2017 with KD from a 4.4M-param stride-2 teacher (teacher2, dev IoU 0.785) plus per-image Lovasz hinge, 60 epochs, then 6-epoch BN-folded QAT; INT8 export with thresholds in-graph.",
+ "changes": "vs exp003: stronger teacher (teacher2 instead of teacher1), added per-image Lovasz hinge loss (0.5), 60 instead of 80 epochs, plus 6-epoch QAT fine-tune before PTQ export.",
+ "hypothesis": "Better KD targets + IoU-aligned loss + QAT (reduces PTQ loss) raise IoU by ~+0.003-0.005 over exp003 at identical speed/bytes.",
+ "parent_submission_ids": ["52a9ba2db5ae47cfbc8839f330e1277a"],
+ "local_evidence": "Commit be2592a. Local dev split (5000 imgs, NOT official): IoU=0.7639, Precision=0.9098; 736,840 bytes. exp003 on same dev: 0.7604/0.9054."}

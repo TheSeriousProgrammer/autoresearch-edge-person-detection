@@ -1,0 +1,69 @@
+{
+  "configuration": {
+    "source": "exp-025",
+    "output": "exp-025-cutoff",
+    "limit": 32768,
+    "width": 32,
+    "resume_head": null,
+    "joint_epochs": 0
+  },
+  "threshold": 0.3999999999999997,
+  "float_dev": {
+    "iou": 0.6798417230120742,
+    "precision": 0.8902222102303923,
+    "fdr": 0.10977778976960773,
+    "positive_iou": 0.40849885102667477,
+    "empty_prediction_rate": 0.6435546875
+  },
+  "host_fps": 445.65399097095053,
+  "bytes": 490160,
+  "int8_tensors": 123,
+  "iou": 0.677488372297323,
+  "precision": 0.8914845746837481,
+  "fdr": 0.10851542531625191,
+  "positive_iou": 0.4046868128392389,
+  "empty_prediction_rate": 0.646484375,
+  "dev_images": 2048,
+  "area_bins": {
+    "0-0": {
+      "images": 1046,
+      "iou": 0.9388145315487572,
+      "precision": 0.9388145315487572,
+      "fdr": 0.06118546845124284,
+      "positive_iou": null,
+      "empty_prediction_rate": 0.9388145315487572
+    },
+    "1-15": {
+      "images": 105,
+      "iou": 0.04563830040352125,
+      "precision": 0.9048404630266589,
+      "fdr": 0.09515953697334112,
+      "positive_iou": 0.04563830040352125,
+      "empty_prediction_rate": 0.8380952380952381
+    },
+    "16-63": {
+      "images": 164,
+      "iou": 0.1961578701596022,
+      "precision": 0.8210766103058663,
+      "fdr": 0.17892338969413368,
+      "positive_iou": 0.1961578701596022,
+      "empty_prediction_rate": 0.5670731707317073
+    },
+    "64-255": {
+      "images": 359,
+      "iou": 0.42374827453259345,
+      "precision": 0.8122352544680017,
+      "fdr": 0.1877647455319983,
+      "positive_iou": 0.42374827453259345,
+      "empty_prediction_rate": 0.2757660167130919
+    },
+    "256-1024": {
+      "images": 374,
+      "iou": 0.5786327370566092,
+      "precision": 0.8623078606693646,
+      "fdr": 0.1376921393306354,
+      "positive_iou": 0.5786327370566092,
+      "empty_prediction_rate": 0.1657754010695187
+    }
+  }
+}

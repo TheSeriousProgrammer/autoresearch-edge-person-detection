@@ -1,0 +1,10 @@
+{
+  "description": "Context-enhanced depthwise segmentation with an image-dependent threshold, trained from scratch on COCO train2017 and exported as INT8 PTQ.",
+  "changes": "Continued training from exp-007 on 116,224 images and selected an image-dependent cutoff on the fixed held-out split.",
+  "hypothesis": "Nearly full train coverage can improve accuracy while retaining the Pi throughput and size of exp-011.",
+  "parent_submission_ids": [
+    "1d5c2c8926ae45d58757568411622cf6",
+    "ad8f63fa3d7d474482a5c945c483943d"
+  ],
+  "local_evidence": "Commit 940bbe4. Local dev (not official), 2048 images: IoU=0.649635, Precision=0.874069, FDR=0.125931, positive-image IoU=0.364723, 461464 bytes."
+}

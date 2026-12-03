@@ -1,0 +1,21 @@
+{
+  "model_name": "exp007q-patchfpn-kd2-lovasz-qat",
+  "status": "completed",
+  "input_size": 320,
+  "output_size": 32,
+  "model_size_bytes": 736840,
+  "created_at": "2026-12-02T15:31:25.579949+00:00",
+  "updated_at": "2026-12-02T15:32:18.397444+00:00",
+  "error": null,
+  "submission_id": "786db8ca245a4c588ae3cb86b93ac6df",
+  "result": {
+    "iou": 0.7609103223088807,
+    "precision": 0.9131020692403519,
+    "fdr": 0.08689793075964795,
+    "fps": 117.98000060603967,
+    "model_size_bytes": 736840
+  },
+  "progress": {
+    "phase": "complete"
+  }
+}

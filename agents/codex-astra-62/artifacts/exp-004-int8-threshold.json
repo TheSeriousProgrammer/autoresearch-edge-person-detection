@@ -1,0 +1,9 @@
+{
+  "description": "Compact fine-stem multiscale person segmenter trained from scratch on COCO train2017, exported with representative INT8 PTQ and an integer mask threshold.",
+  "changes": "The stride-2 then stride-5 fine stem retains finer early features. Narrower channels and native nearest-neighbor decoder resize reduce model size. The final threshold was selected on the fixed local development split.",
+  "hypothesis": "The narrower fine-stem candidate should preserve or improve segmentation accuracy while reducing bytes relative to the first official baseline.",
+  "parent_submission_ids": [
+    "5f18ca8424f7476e822e06ab0c647c93"
+  ],
+  "local_evidence": "Commit ba2db36. Local dev (not official), 2048 images: IoU=0.548314, Precision=0.894321, FDR=0.105679, positive-image IoU=0.203540, 234360 bytes."
+}

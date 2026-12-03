@@ -1,0 +1,10 @@
+{
+  "description": "PatchFPN-S-KD: exact-grid 5x5 stride-5 stem (320->64->32->16->8, channels=[36,72,144], depths=[1,3,3], expand=3, dw_kernels=[3,5,5], fpn_ch=36, AdditiveGlobalContext at 8x8, nearest-upsample FPN 8->16->32 + residual MBConv refine32, zero ResizeBilinear; 473K params, 81.5M MACs, 616 KB W8A8). Trained 28 epochs with sharp KD (T=1.0, kd_w=1.2) from 16.9M ResNetSEFPNTeacher (0.8304 TTA dev IoU), exported pure W8A8 INT8 with calibrated threshold (th=0.15).",
+  "changes": "Switched from Stride4Net (80->40->20->10 + ResizeBilinear) to PatchFPN (64->32->16->8, stopping at 8x8 without 4x4 over-downsampling, zero ResizeBilinear, residual MBConv refine32) to maximize Pi 4 FPS per MAC.",
+  "hypothesis": "Eliminating 80x80/40x40 stages and ResizeBilinear will deliver higher Pi 4 FPS (~120-140 FPS) than Stride4Net at 81.5M MACs while clearing >0.75 official IoU.",
+  "parent_submission_ids": [
+    "ffe430f0e6054acbbe2409d9baff5863",
+    "604619af109048edbf1c554376a1071a"
+  ],
+  "local_evidence": "Commit 7a24de1. Local dev_v1 (5,000 imgs, NOT official): FP32 IoU=0.7556; exported pure W8A8 INT8 IoU=0.7538, Precision=0.8936, FDR=0.1064 (posIoU=0.5840, negAcc=0.9404), 616,200 B, parity=3.8e-6, gate=True."
+}

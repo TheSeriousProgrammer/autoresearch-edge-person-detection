@@ -1,0 +1,9 @@
+{
+  "description": "Context-enhanced depthwise segmentation with an image-dependent cutoff based on the peak and mean output logits. Trained from scratch on COCO train2017 and exported as INT8 PTQ.",
+  "changes": "Reused exp-007 weights and selected a small affine image-level cutoff from a fixed validation split of train2017.",
+  "hypothesis": "An image-dependent cutoff can reduce falsely foreground-positive images while preserving Raspberry Pi throughput.",
+  "parent_submission_ids": [
+    "1d5c2c8926ae45d58757568411622cf6"
+  ],
+  "local_evidence": "Commit 859b524. Local dev (not official), 2048 images: IoU=0.640086, Precision=0.893004, FDR=0.106996, positive-image IoU=0.335226, 461464 bytes."
+}

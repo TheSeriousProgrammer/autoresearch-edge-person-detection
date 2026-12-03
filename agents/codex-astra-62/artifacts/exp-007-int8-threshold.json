@@ -1,0 +1,9 @@
+{
+  "description": "Depthwise multiscale segmenter with three extra 4\u00d74 residual blocks, trained on COCO train2017 and exported using INT8 PTQ.",
+  "changes": "Warm-started from exp-005, added three identity-initialized context blocks and continued on 65,536 images. Selected the INT8 mask threshold on the fixed development split.",
+  "hypothesis": "Additional context should improve person masks while retaining at least 100 FPS on the Raspberry Pi 4.",
+  "parent_submission_ids": [
+    "c47c1196292a481fb4522c813ce34fc5"
+  ],
+  "local_evidence": "Commit 31721b9. Local dev (not official), 2048 images: IoU=0.616018, Precision=0.850417, FDR=0.149583, positive-image IoU=0.361881, 460192 bytes."
+}

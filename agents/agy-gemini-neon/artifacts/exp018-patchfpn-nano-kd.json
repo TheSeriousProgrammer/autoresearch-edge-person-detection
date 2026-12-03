@@ -1,0 +1,10 @@
+{
+  "description": "PatchFPN-Nano-KD: compact exact-grid 5x5 stride-5 stem (320->64->32->16->8, channels=[28,56,112], depths=[1,2,3], expand=3, dw_kernels=[3,5,5], fpn_ch=28, AdditiveGlobalContext, nearest-upsample FPN + residual MBConv refine32; 272K params, 46.0M MACs, 375 KB W8A8). Trained 28 epochs with sharp KD (T=1.0, kd_w=1.2) from 16.9M ResNetSEFPNTeacher (0.8304 TTA dev IoU), exported pure W8A8 INT8 with calibrated threshold (th=0.35).",
+  "changes": "Compressed PatchFPN-S (exp-019, 616 KB, 81.5M MACs, 110.65 Pi FPS, 0.7586 IoU) by 1.8x in MACs to 46.0M MACs / 375 KB to target ~155-170 Pi 4 FPS.",
+  "hypothesis": "Given PatchFPN-S's +0.0048 dev-to-val2017 lift (0.7538 -> 0.7586), PatchFPN-Nano (0.7450 local dev) may clear >0.75 official IoU at ~160+ Pi 4 FPS and 375 KB, extending the fast/tiny Pareto corner.",
+  "parent_submission_ids": [
+    "4a8ef42fab6641229a95f3222c608373",
+    "ffe430f0e6054acbbe2409d9baff5863"
+  ],
+  "local_evidence": "Commit 7a24de1. Local dev_v1 (5,000 imgs, NOT official): FP32 IoU=0.7467; exported pure W8A8 INT8 IoU=0.7450, Precision=0.8979, FDR=0.1021 (posIoU=0.5601, negAcc=0.9484), 375,536 B, gate=True."
+}

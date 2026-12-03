@@ -1,0 +1,22 @@
+{
+ "iou": 0.7498330544053323,
+ "precision": 0.9080471211422378,
+ "fdr": 0.09195287885776215,
+ "n": 5000,
+ "bytes": 717240,
+ "thr": -0.6,
+ "pres_thr": 0.75,
+ "host_fps2": 452.84336977822176,
+ "ops": {
+  "QUANTIZE": 1,
+  "CONV_2D": 28,
+  "DEPTHWISE_CONV_2D": 14,
+  "ADD": 9,
+  "RESIZE_NEAREST_NEIGHBOR": 3,
+  "MEAN": 1,
+  "GREATER": 2,
+  "LOGICAL_AND": 1,
+  "CAST": 1,
+  "DELEGATE": 4
+ }
+}

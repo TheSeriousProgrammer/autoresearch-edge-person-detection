@@ -1,0 +1,9 @@
+{
+  "description": "Stride4Net-XS-KD-PTQ: overlapping 5x5 stride-4 stem (320->80->40->20->10, skipping Pi-4-slow 160x160), MBConv expand=3 with dw_kernels=[3,5,5], AdditiveGlobalContext at 10x10, nearest-upsample FPN + bilinear resize to 32x32 + refine32 (305K params, 67.7M MACs, 408 KB W8A8). Trained 22 epochs with sharp KD (T=1.0, kd_w=1.0) from 16.9M ResNetSEFPNTeacher (hflip-TTA dev IoU 0.8304) and balanced posIoU-focused loss (iou_w=1.2, neg_topk_w=0.15), exported pure W8A8 INT8 with quantized threshold calibration (th=0.700).",
+  "changes": "Replaced stride-2 stem (exp004-stride2net-s, 110.3 Pi FPS, 0.7222 IoU) with overlapping 5x5 stride-4 stem (eliminating 160x160 L2 cache bottleneck while preserving 80->40->20->10 spatial resolution), upgraded teacher to 16.9M ResNetSEFPNTeacher (0.8304 TTA dev IoU), and rebalanced loss for higher posIoU.",
+  "hypothesis": "Eliminating the 160x160 stage via an overlapping 5x5 stride-4 stem while keeping 67.7M MACs and distilling from a 0.8304 TTA teacher will clear BOTH updated Pareto gates (IoU > 0.75 AND Pi 4 FPS >= 100) at 408 KB.",
+  "parent_submission_ids": [
+    "80b82845fb764909b3dcbb5721455ee1"
+  ],
+  "local_evidence": "Commit bd3bc02. Local dev_v1 (5,000 imgs, NOT official): FP32 IoU=0.7527; exported pure W8A8 INT8 IoU=0.7522, Precision=0.9083, FDR=0.0917 (posIoU=0.5633, negAcc=0.9597), 408,640 B, parity=5.25e-6, gate=True."
+}

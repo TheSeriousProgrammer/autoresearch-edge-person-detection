@@ -1,0 +1,10 @@
+{
+  "description": "Stride4Net-Opt-KD: Pi-4-calibrated overlapping 5x5 stride-4 backbone (320->80->40->20->10, channels=[32,64,148], depths=[1,2,4], expand=3, dw_kernels=[3,5,5], fpn_ch=32, AdditiveGlobalContext; 567K params, 92.1M MACs, 702 KB W8A8). Trained 26 epochs with sharp KD (T=1.0, kd_w=1.2) from 16.9M ResNetSEFPNTeacher (0.8304 TTA dev IoU) and balanced posIoU-focused loss, exported pure W8A8 INT8 with calibrated threshold (th=0.35).",
+  "changes": "Reallocated compute from 40x40/20x20 in exp-011 (103.2M MACs, 95.4 Pi FPS) into a deeper 10x10 stage (depths=[1,2,4], channels=[32,64,148], fpn_ch=32 -> 92.1M MACs, -11.1M MACs lighter) while training 26 epochs with kd_w=1.2.",
+  "hypothesis": "Reducing MACs from 103.2M to 92.1M via deeper 10x10 allocation will push Pi 4 FPS above 100 while maintaining ~0.76+ official IoU, extending the Pareto frontier to a new high-accuracy qualifying point.",
+  "parent_submission_ids": [
+    "ffe430f0e6054acbbe2409d9baff5863",
+    "84bb206310c14fce849bee3ac9d726f7"
+  ],
+  "local_evidence": "Commit c9900e6. Local dev_v1 (5,000 imgs, NOT official): FP32 IoU=0.7613; exported pure W8A8 INT8 IoU=0.7601, Precision=0.9058, FDR=0.0942 (posIoU=0.5822, negAcc=0.9555), 702,600 B, parity=2.86e-6, gate=True."
+}

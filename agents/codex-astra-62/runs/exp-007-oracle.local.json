@@ -1,0 +1,14 @@
+{
+  "integer_threshold": 48,
+  "host_fps": 235.78901715716637,
+  "bytes": 460192,
+  "int8_tensors": 122,
+  "iou": 0.6160178357692173,
+  "precision": 0.8504170968581917,
+  "fdr": 0.14958290314180833,
+  "positive_iou": 0.36188076612311076,
+  "empty_prediction_rate": 0.57080078125,
+  "dev_images": 2048,
+  "oracle_empty_iou": 0.7240229203552757,
+  "oracle_per_image_threshold_iou": 0.7867587564918392
+}

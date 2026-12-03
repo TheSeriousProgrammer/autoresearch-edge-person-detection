@@ -1,0 +1,10 @@
+{
+  "arch": "GridNetV3",
+  "stem_ch": 12,
+  "channels": [16, 28, 44, 64],
+  "depths": [1, 1, 1, 2],
+  "expand": 2,
+  "dw_kernels": [3, 5, 5, 5],
+  "fpn_ch": 24,
+  "use_presence_gate": true
+}

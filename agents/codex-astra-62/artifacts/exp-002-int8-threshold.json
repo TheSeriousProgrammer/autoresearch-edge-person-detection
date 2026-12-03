@@ -1,0 +1,7 @@
+{
+  "description": "Compact multiscale depthwise person segmenter trained from scratch on COCO train2017. It uses representative-data INT8 post-training quantization and an integer mask threshold.",
+  "changes": "Expanded training from 4,096 to 16,384 images, continued the compact encoder training, and chose the final threshold from exported INT8 logits on a fixed held-out split.",
+  "hypothesis": "The lightweight model should meet the Pi speed and footprint gates. This first official run establishes the accuracy gap to the frontier.",
+  "parent_submission_ids": [],
+  "local_evidence": "Commit 626f66a. Local dev (not official), 2048 images: IoU=0.545618, Precision=0.888255, FDR=0.111745, positive-image IoU=0.196033, 300216 bytes."
+}

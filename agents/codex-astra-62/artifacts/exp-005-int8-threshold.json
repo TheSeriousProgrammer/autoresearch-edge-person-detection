@@ -1,0 +1,9 @@
+{
+  "description": "Multiscale depthwise person segmenter trained from scratch on COCO train2017 with representative INT8 PTQ.",
+  "changes": "Continued the first submitted architecture for ten epochs on 49,152 train images and recalibrated the integer threshold on untouched development images.",
+  "hypothesis": "Training on more images should improve person localization and preserve Raspberry Pi speed and footprint.",
+  "parent_submission_ids": [
+    "5f18ca8424f7476e822e06ab0c647c93"
+  ],
+  "local_evidence": "Commit 4cbc615. Local dev (not official), 2048 images: IoU=0.590408, Precision=0.870981, FDR=0.129019, positive-image IoU=0.295564, 300216 bytes."
+}

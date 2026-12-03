@@ -1,0 +1,219 @@
+{
+  "configuration": {
+    "name": "exp-024",
+    "scale": 0.75,
+    "epochs": 4,
+    "limit": 65536,
+    "batch": 64,
+    "lr": 0.00025,
+    "resume": "exp-022",
+    "fused_downsample": true,
+    "context_blocks": 0,
+    "expand_context": false,
+    "teacher_cache": "runs/teacher-exp-022",
+    "small_mask_sampling": false,
+    "mosaic": false,
+    "foreground_balanced": false,
+    "focal_iou": false,
+    "soft_coverage": false,
+    "compact": true,
+    "grid_stem": false,
+    "fine_stem": true,
+    "direct_input": true,
+    "smoke": false
+  },
+  "logit_threshold": -0.25,
+  "float_dev": {
+    "iou": 0.6443416515579556,
+    "precision": 0.8208159025588307,
+    "fdr": 0.17918409744116925,
+    "positive_iou": 0.44272624989091147,
+    "empty_prediction_rate": 0.53466796875
+  },
+  "float_threshold_curve": {
+    "-3.0": {
+      "iou": 0.5694111685367762,
+      "precision": 0.661173441989017,
+      "fdr": 0.33882655801098305,
+      "positive_iou": 0.40933540235860033,
+      "empty_prediction_rate": 0.45166015625
+    },
+    "-2.75": {
+      "iou": 0.5770247678403769,
+      "precision": 0.6714920307532484,
+      "fdr": 0.32850796924675163,
+      "positive_iou": 0.41990691071566066,
+      "empty_prediction_rate": 0.45458984375
+    },
+    "-2.5": {
+      "iou": 0.5848259768746614,
+      "precision": 0.6824937366894177,
+      "fdr": 0.3175062633105823,
+      "positive_iou": 0.42986387289351957,
+      "empty_prediction_rate": 0.4580078125
+    },
+    "-2.25": {
+      "iou": 0.5925904781321049,
+      "precision": 0.6935399484358216,
+      "fdr": 0.30646005156417844,
+      "positive_iou": 0.43874780360733606,
+      "empty_prediction_rate": 0.46337890625
+    },
+    "-2.0": {
+      "iou": 0.5992135977256668,
+      "precision": 0.7044732129606873,
+      "fdr": 0.2955267870393127,
+      "positive_iou": 0.44629685443329903,
+      "empty_prediction_rate": 0.466796875
+    },
+    "-1.75": {
+      "iou": 0.6043119620731787,
+      "precision": 0.7144411966219384,
+      "fdr": 0.2855588033780616,
+      "positive_iou": 0.452725447431008,
+      "empty_prediction_rate": 0.46923828125
+    },
+    "-1.5": {
+      "iou": 0.6139448936116136,
+      "precision": 0.7307795359980483,
+      "fdr": 0.26922046400195165,
+      "positive_iou": 0.4574442536093659,
+      "empty_prediction_rate": 0.4775390625
+    },
+    "-1.25": {
+      "iou": 0.62294947444153,
+      "precision": 0.7492357130543432,
+      "fdr": 0.2507642869456568,
+      "positive_iou": 0.4608787661240055,
+      "empty_prediction_rate": 0.48876953125
+    },
+    "-1.0": {
+      "iou": 0.6295652284124991,
+      "precision": 0.7666582090317275,
+      "fdr": 0.23334179096827246,
+      "positive_iou": 0.4614267343201577,
+      "empty_prediction_rate": 0.4990234375
+    },
+    "-0.75": {
+      "iou": 0.6387187852868461,
+      "precision": 0.7879283205106691,
+      "fdr": 0.21207167948933092,
+      "positive_iou": 0.4581797128417772,
+      "empty_prediction_rate": 0.5146484375
+    },
+    "-0.5": {
+      "iou": 0.6400211404623835,
+      "precision": 0.8011203537406943,
+      "fdr": 0.19887964625930565,
+      "positive_iou": 0.4518595765139334,
+      "empty_prediction_rate": 0.52197265625
+    },
+    "-0.25": {
+      "iou": 0.6443416515579556,
+      "precision": 0.8208159025588307,
+      "fdr": 0.17918409744116925,
+      "positive_iou": 0.44272624989091147,
+      "empty_prediction_rate": 0.53466796875
+    },
+    "0.0": {
+      "iou": 0.6424009081343705,
+      "precision": 0.8322826362410574,
+      "fdr": 0.16771736375894264,
+      "positive_iou": 0.4307755088415078,
+      "empty_prediction_rate": 0.54150390625
+    },
+    "0.25": {
+      "iou": 0.6427232720353622,
+      "precision": 0.8471384692273705,
+      "fdr": 0.15286153077262954,
+      "positive_iou": 0.41646433246349474,
+      "empty_prediction_rate": 0.552734375
+    },
+    "0.5": {
+      "iou": 0.6395791868640588,
+      "precision": 0.8593154273161305,
+      "fdr": 0.14068457268386947,
+      "positive_iou": 0.4010560625724476,
+      "empty_prediction_rate": 0.564453125
+    },
+    "0.75": {
+      "iou": 0.6392619496754555,
+      "precision": 0.8768642475196546,
+      "fdr": 0.12313575248034536,
+      "positive_iou": 0.38344158975582116,
+      "empty_prediction_rate": 0.5830078125
+    },
+    "1.0": {
+      "iou": 0.6370491538800267,
+      "precision": 0.8941767606606941,
+      "fdr": 0.10582323933930593,
+      "positive_iou": 0.3639487696070806,
+      "empty_prediction_rate": 0.6015625
+    },
+    "1.25": {
+      "iou": 0.6307403140440165,
+      "precision": 0.9058198520742934,
+      "fdr": 0.09418014792570661,
+      "positive_iou": 0.342072019123898,
+      "empty_prediction_rate": 0.61572265625
+    },
+    "1.5": {
+      "iou": 0.6310500200887024,
+      "precision": 0.9244788255886665,
+      "fdr": 0.07552117441133355,
+      "positive_iou": 0.3187529352711202,
+      "empty_prediction_rate": 0.63525390625
+    },
+    "1.75": {
+      "iou": 0.6239641898498046,
+      "precision": 0.9337573704896558,
+      "fdr": 0.06624262951034421,
+      "positive_iou": 0.29628608863512973,
+      "empty_prediction_rate": 0.64794921875
+    },
+    "2.0": {
+      "iou": 0.6143454517276359,
+      "precision": 0.9423830244136977,
+      "fdr": 0.0576169755863023,
+      "positive_iou": 0.27263421670478877,
+      "empty_prediction_rate": 0.65966796875
+    },
+    "2.25": {
+      "iou": 0.6111912796402943,
+      "precision": 0.9560515637440151,
+      "fdr": 0.04394843625598488,
+      "positive_iou": 0.2492212981071086,
+      "empty_prediction_rate": 0.67919921875
+    },
+    "2.5": {
+      "iou": 0.6016396891174914,
+      "precision": 0.9625490495060643,
+      "fdr": 0.03745095049393565,
+      "positive_iou": 0.22371066198864517,
+      "empty_prediction_rate": 0.69482421875
+    },
+    "2.75": {
+      "iou": 0.5918809652136826,
+      "precision": 0.9693957282835775,
+      "fdr": 0.03060427171642255,
+      "positive_iou": 0.19777666343076053,
+      "empty_prediction_rate": 0.7080078125
+    },
+    "3.0": {
+      "iou": 0.5823333828686265,
+      "precision": 0.9745719024525032,
+      "fdr": 0.025428097547496753,
+      "positive_iou": 0.17327222366761177,
+      "empty_prediction_rate": 0.72021484375
+    }
+  },
+  "host_fps": 456.3151192475453,
+  "bytes": 318256,
+  "int8_tensors": 77,
+  "iou": 0.6443377431818691,
+  "precision": 0.8231677910192506,
+  "fdr": 0.17683220898074936,
+  "positive_iou": 0.4397242495373931,
+  "empty_prediction_rate": 0.5361328125,
+  "dev_images": 2048
+}

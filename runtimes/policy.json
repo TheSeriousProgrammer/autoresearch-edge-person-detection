@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "landlock": {"compatibility": "hard_requirement"},
+  "process": {"run_as_user": "1000", "run_as_group": "1000"},
+  "filesystem_policy": {
+    "include_workdir": true,
+    "read_only": ["/usr", "/lib", "/lib64", "/bin", "/etc", "/opt/agent", "/datasets/train"],
+    "read_write": [
+      "/sandbox",
+      "/tmp",
+      "/dev/ptmx",
+      "/dev/pts",
+      "/dev/nvidia0",
+      "/dev/nvidiactl",
+      "/dev/nvidia-uvm",
+      "/dev/nvidia-uvm-tools"
+    ]
+  },
+  "network_policies": {
+    "pypi_downloads": {
+      "binaries": [
+        {"path": "/usr/bin/python3.12"},
+        {"path": "/usr/local/bin/python3.12"},
+        {"path": "/usr/local/bin/uv"}
+      ],
+      "endpoints": [
+        {
+          "host": "pypi.org",
+          "port": 443,
+          "protocol": "rest",
+          "enforcement": "enforce",
+          "access": "read-only"
+        },
+        {
+          "host": "files.pythonhosted.org",
+          "port": 443,
+          "protocol": "rest",
+          "enforcement": "enforce",
+          "access": "read-only"
+        }
+      ]
+    },
+    "benchmark": {
+      "binaries": [
+        {"path": "/usr/bin/python3.12"},
+        {"path": "/usr/local/bin/python3.12"},
+        {"path": "/usr/local/bin/uv"}
+      ],
+      "endpoints": [
+        {
+          "host": "@GPU_HOST@",
+          "port": 8010,
+          "allowed_ips": ["@GPU_HOST@/32"],
+          "protocol": "rest",
+          "enforcement": "enforce",
+          "rules": [
+            {"allow": {"method": "GET", "path": "/health"}},
+            {"allow": {"method": "GET", "path": "/whoami"}},
+            {"allow": {"method": "GET", "path": "/leaderboard"}},
+            {"allow": {"method": "GET", "path": "/experiments/*"}},
+            {"allow": {"method": "GET", "path": "/submissions"}},
+            {"allow": {"method": "GET", "path": "/submissions/*"}},
+            {"allow": {"method": "POST", "path": "/submit"}}
+          ]
+        }
+      ]
+    },
+    "nous_inference": {
+      "binaries": [
+        {"path": "/usr/local/lib/node_modules/@opencode/**"},
+        {"path": "/usr/local/bin/opencode"},
+        {"path": "/sandbox/work/.local/share/opencode/**"}
+      ],
+      "endpoints": [
+        {
+          "host": "inference-api.nousresearch.com",
+          "port": 443,
+          "protocol": "rest",
+          "enforcement": "enforce",
+          "rules": [
+            {"allow": {"method": "GET", "path": "/v1/models"}},
+            {"allow": {"method": "POST", "path": "/v1/chat/completions"}}
+          ]
+        }
+      ]
+    },
+    "antigravity_inference": {
+      "binaries": [
+        {"path": "/usr/local/bin/agy"}
+      ],
+      "endpoints": [
+        {
+          "host": "daily-cloudcode-pa.googleapis.com",
+          "port": 443,
+          "protocol": "rest",
+          "enforcement": "enforce",
+          "rules": [
+            {"allow": {"method": "*", "path": "/v1internal*"}}
+          ]
+        },
+        {
+          "host": "cloudcode-pa.googleapis.com",
+          "port": 443,
+          "protocol": "rest",
+          "enforcement": "enforce",
+          "rules": [
+            {"allow": {"method": "*", "path": "/v1internal*"}}
+          ]
+        },
+        {
+          "host": "aicode.googleapis.com",
+          "port": 443,
+          "protocol": "rest",
+          "enforcement": "enforce",
+          "rules": [
+            {"allow": {"method": "*", "path": "/v1alpha*"}}
+          ]
+        },
+        {
+          "host": "play.googleapis.com",
+          "port": 443,
+          "protocol": "rest",
+          "enforcement": "enforce",
+          "rules": [
+            {"allow": {"method": "POST", "path": "/log"}}
+          ]
+        },
+        {
+          "host": "oauth2.googleapis.com",
+          "port": 443,
+          "protocol": "rest",
+          "enforcement": "enforce",
+          "rules": [
+            {"allow": {"method": "POST", "path": "/token"}}
+          ]
+        },
+        {
+          "host": "www.googleapis.com",
+          "port": 443,
+          "protocol": "rest",
+          "enforcement": "enforce",
+          "rules": [
+            {"allow": {"method": "GET", "path": "/oauth2/v2/userinfo"}}
+          ]
+        },
+        {
+          "host": "lh3.googleusercontent.com",
+          "port": 443,
+          "protocol": "rest",
+          "enforcement": "enforce",
+          "rules": [
+            {"allow": {"method": "GET", "path": "/a/**"}}
+          ]
+        }
+      ]
+    },
+    "claude_inference": {
+      "binaries": [
+        {"path": "/usr/local/lib/node_modules/@anthropic-ai/claude-code/bin/claude.exe"},
+        {"path": "/usr/local/bin/claude"}
+      ],
+      "endpoints": [
+        {
+          "host": "api.anthropic.com",
+          "port": 443,
+          "protocol": "rest",
+          "enforcement": "enforce",
+          "rules": [
+            {"allow": {"method": "*", "path": "/v1/**"}},
+            {"allow": {"method": "*", "path": "/api/**"}}
+          ]
+        },
+        {
+          "host": "console.anthropic.com",
+          "port": 443,
+          "protocol": "rest",
+          "enforcement": "enforce",
+          "rules": [
+            {"allow": {"method": "POST", "path": "/v1/oauth/token"}}
+          ]
+        },
+        {
+          "host": "platform.claude.com",
+          "port": 443,
+          "protocol": "rest",
+          "enforcement": "enforce",
+          "rules": [
+            {"allow": {"method": "*", "path": "/**"}}
+          ]
+        },
+        {
+          "host": "claude.ai",
+          "port": 443,
+          "protocol": "rest",
+          "enforcement": "enforce",
+          "rules": [
+            {"allow": {"method": "*", "path": "/api/**"}}
+          ]
+        }
+      ]
+    },
+    "chatgpt_backend": {
+      "binaries": [{"path": "/**"}],
+      "endpoints": [
+        {
+          "host": "chatgpt.com",
+          "port": 443,
+          "protocol": "rest",
+          "enforcement": "enforce",
+          "rules": [
+            {"allow": {"method": "*", "path": "/backend-api/**"}}
+          ]
+        },
+        {
+          "host": "chatgpt.com",
+          "port": 443,
+          "path": "/backend-api/codex/responses",
+          "protocol": "websocket",
+          "enforcement": "enforce",
+          "rules": [
+            {"allow": {"method": "GET", "path": "/backend-api/codex/responses"}},
+            {"allow": {"method": "POST", "path": "/backend-api/codex/responses"}},
+            {"allow": {"method": "WEBSOCKET_TEXT", "path": "/backend-api/codex/responses"}}
+          ]
+        }
+      ]
+    }
+  }
+}
