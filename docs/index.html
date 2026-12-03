@@ -353,8 +353,8 @@ async function init() {
   bindControls();
   applyFilters();
 
-  // Default to the famous 122.5 KB / 236 FPS nano model (or first model)
-  const hero = allModels.find(m => m.model_name.includes('exp005b')) || allModels[0];
+  // Default to exp005-patchfpn-fast-kd (or first model)
+  const hero = allModels.find(m => m.model_name === 'exp005-patchfpn-fast-kd') || allModels[0];
   await loadSample('samples/portrait.jpg');
   if (hero) await selectModel(hero);
 }
